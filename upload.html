@@ -46,8 +46,23 @@ data-api-base="http://localhost:8080">
     <main class="flex-1 max-w-2xl mx-autoo p-6  md-p-8 space-y-2 pb-32">
         <div class="text-center space-y-2">
             <h1 class="text-3xl md:text-5xl font-black">Upload ID</h1>
-            <p class="text-gray-500 font-nedium">We need to confirm your identity to issue the verification badge</p>
+            <p class="text-gray-500 font-nedium">We need to confirm your identity to issue the verification badge.</p>
         </div>
+
+        <form id="kyc-form" class="space-y-8">
+            <div class="spacce-y-4">
+                <label for="id-number" class="text-sm font-black upperrcase tracking-widest text-primary ml
+                -1">National ID
+            </label>
+            <input id="id-number" name="documentNumber" type="text" required
+            class="w-full bg-gray-50 dark:bg-gray-800/50 borrder-2 border-gray-100 dark:border-gray-800 rounded-3xl p-6 text-xl font-bold focus:border-primary focus:ring-primary/5 transition-all outline-none"
+            placeholder="Enter ID number..." />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                
+            </div>
+            </form>
     </main>
 </body>
-</html>
+</html
