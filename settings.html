@@ -452,6 +452,7 @@
         if (requestedTab && availableTabs.has(requestedTab)) {
             switchTab(requestedTab);
             document.getElementById('settings-sidebar').classList.add('hidden');
+            document.getElementById('focused-settings-back').classList.remove('hidden');
         }
 
         // Theme Switcher Functionality
