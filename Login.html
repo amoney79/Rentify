@@ -75,7 +75,7 @@
             font-size: 0.95rem;
             font-weight: 600;
             color: #6b7280;
-            cursor: painter;
+            cursor: pointer;
             transition: all 0.2s ease;
         }
         .tab-btn.active{
@@ -210,7 +210,7 @@
     <div  class="auth-wrapper" >
         <!--Deskttop left side panel-->
         <div class="brand-panel" >
-            <h1 id="bramdTitle">Welome</h1>
+            <h1 id="brandTitle">Welcome</h1>
             <p id="brandSubtitle">Sign in to access your dashboard, manage your settings, and pick up right where you left off</p>
         </div>
 
@@ -218,7 +218,7 @@
         <div class="form-panel" >
             <div class="tab-group" role="tablist" >
                 <button type="button" class="tab-btn active" id="loginTab" role="tab" aria-selected="true">Sign In</button>
-                <button type="button" class="tab-btn" id="SignupTab" role="tab" aria-selected="false">Create Account</button>
+                <button type="button" class="tab-btn" id="signupTab" role="tab" aria-selected="false">Create Account</button>
             </div>
 
             <div class="form-header" >
@@ -226,11 +226,11 @@
                 <p id="formSubtitle">Enter your credentals below to continue.</p>
             </div>
 
-            <form id="autoForm" novalidate >
+            <form id="authForm" novalidate >
                 <!--Sign-Up Onlyy: Full Name -->
                 <div class="form-group hidden" id="nameGroup" >
                     <label for="fullName">Full Name</label>
-                    <input type="text" id="fullName" placehholder="Jane Doe" autocomplete="name" />
+                    <input type="text" id="fullName" placeholder="Jane Doe" autocomplete="name" />
                 </div>
 
                 <!--Shared: Email  -->
@@ -249,9 +249,9 @@
                 </div>
 
                 <!--Sign-Up Only: Confirm Password -->
-                <div class="form-group hidden" id="confirmPasswordCroup">
+                <div class="form-group hidden" id="confirmPasswordGroup">
                     <label for="confirmPassword">Confirm Password</label>
-                    <input type="password" id="confirmPassword" placceholder="........" autocomplete="new-password" />
+                    <input type="password" id="confirmPassword" placeholder="........" autocomplete="new-password" />
 
                 </div>
 
@@ -261,10 +261,10 @@
         </div>
     </div>
 
+    <script src="auth.js"></script>
     <script>
         let isSignUpMode = false;
 
-        // elements
         const loginTab = document.getElementById("loginTab");
         const signupTab = document.getElementById("signupTab");
         const brandTitle = document.getElementById("brandTitle");
@@ -275,23 +275,21 @@
         const confirmPasswordGroup = document.getElementById("confirmPasswordGroup");
         const submitBtn = document.getElementById("submitBtn");
         const statusMessage = document.getElementById("statusMessage");
-
-        const authForm = document.getElementById("autthForm");
-        const fullNameInput = document.getElementById(fullName);
+        const authForm = document.getElementById("authForm");
+        const fullNameInput = document.getElementById("fullName");
         const emailInput = document.getElementById("email");
         const passwordInput = document.getElementById("password");
         const confirmPasswordInput = document.getElementById("confirmPassword");
         const togglePasswordBtn = document.getElementById("togglePassword");
 
-        // switch Tabs
-        function setMode (signUp) {
+        function setMode(signUp) {
             isSignUpMode = signUp;
             clearMessage();
 
-            if(isSignUpMode) {
+            if (isSignUpMode) {
                 signupTab.classList.add("active");
                 signupTab.setAttribute("aria-selected", "true");
-                loginTab.classList.add("active");
+                loginTab.classList.remove("active");
                 loginTab.setAttribute("aria-selected", "false");
 
                 brandTitle.textContent = "Join us Today!";
@@ -302,6 +300,8 @@
 
                 nameGroup.classList.remove("hidden");
                 confirmPasswordGroup.classList.remove("hidden");
+                fullNameInput.required = true;
+                confirmPasswordInput.required = true;
                 passwordInput.setAttribute("autocomplete", "new-password");
             } else {
                 loginTab.classList.add("active");
@@ -317,53 +317,65 @@
 
                 nameGroup.classList.add("hidden");
                 confirmPasswordGroup.classList.add("hidden");
+                fullNameInput.required = false;
+                confirmPasswordInput.required = false;
                 passwordInput.setAttribute("autocomplete", "current-password");
-
             }
         }
 
         loginTab.addEventListener("click", () => setMode(false));
-        signupTab.addEventListener("click", () => setMode(false));
+        signupTab.addEventListener("click", () => setMode(true));
 
-        //Toggle password Visibility
         togglePasswordBtn.addEventListener("click", () => {
             const isHidden = passwordInput.type === "password";
             passwordInput.type = isHidden ? "text" : "password";
-            confirmPasswordGroup.type = isHidden ? "text" : "password";
+            confirmPasswordInput.type = isHidden ? "text" : "password";
             togglePasswordBtn.textContent = isHidden ? "Hide" :  "Show";
         });
 
-        //Form Validation & SSubmission
-        authForm.addEventListener("Submit", (event) => {
+        authForm.addEventListener("submit", async (event) => {
             event.preventDefault();
             clearMessage();
 
             const fullName = fullNameInput.value.trim();
-            const email = emailInput.value.trim();
+            const email = emailInput.value.trim().toLowerCase();
             const password = passwordInput.value;
             const confirmPassword = confirmPasswordInput.value;
 
-            if(isSignUpMode && fullName.length < 2) {
-                showMessage("Please entter your full name,", "error");
+            if (isSignUpMode && fullName.length < 2) {
+                showMessage("Please enter your full name.", "error");
                 return;
             }
-             if(!email || !/^[^\s@]+@[^\s@]+.[^\s@]+$/.test(email)) {
-                showMessage("Please enter a valid email address.","error");
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showMessage("Please enter a valid email address.", "error");
                 return;
-             }
-             if(password.length < 6 ) {
+            }
+            if (password.length < 6) {
                 showMessage("Password must be at least 6 characters.", "error")
                 return;
-
-             }
-             if(isSignUpMode && password !== confirmPassword) {
+            }
+            if (isSignUpMode && password !== confirmPassword) {
                 showMessage("Passwords do not match.", "error");
                 return;
-             }
+            }
 
-             //Ready for backend fetch() integration 
-             const action = isSignUpMode ? "Account created! Redirectting..." : "Signed in! Redirecting...";
-             showMessage(acttion, "success");
+            submitBtn.disabled = true;
+            submitBtn.textContent = isSignUpMode ? "Creating account..." : "Signing in...";
+            try {
+                const credentials = isSignUpMode
+                    ? { fullName, email, password }
+                    : { email, password };
+                if (isSignUpMode) await window.RentifyAuth.signUp(credentials);
+                else await window.RentifyAuth.signIn(credentials);
+
+                showMessage(isSignUpMode ? "Account created. Redirecting..." : "Signed in. Redirecting...", "success");
+                window.location.assign("profile.html");
+            } catch (error) {
+                showMessage(error.message || "Unable to connect. Please try again.", "error");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = isSignUpMode ? "Create Account" : "Sign In";
+            }
         });
 
         function showMessage(text, type) {

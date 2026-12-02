@@ -62,7 +62,7 @@
                         <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0WBI3Zsk8CoNujzvZLFNYa55VlCKsC-PgS8OykghBr2dIoDRpmDhsZZGFeCSAAljCS1SY3iYHPblE9nFHhSkLLjVlqzuw-VVNfJbQ62bjUurZFCCuDJGw4d-_awUQgCtLtOZ0eWc2x6LPe9epEt6dfhVCcOgJHrQmPUDVJ5MvXLDL1L8BNQJS3qIFgu9QOfUUZeZltgI1GzA_C5nmxpSoX8KKlrjWlw-9NT4KmbLXbYknDgsJSHziHJ6AwFGYPRj_VY6rwzJ0sM"
                             class="w-full h-full object-cover">
                     </div>
-                    <span class="text-sm font-bold">James</span>
+                    <span class="text-sm font-bold" id="headerUserName">My Account</span>
                 </a>
             </div>
         </header>
@@ -91,12 +91,13 @@
 
                         <!--Shown when logged IN-->
                         <div id="userProfileBadge" class="hidden items-center gap-3 bg-gray-100 dark:bg-gray-800 px-4 py-2 rouunded-2xl border border-gray-200 dark:border-gray-700">
-                            <div class="size-8 rounded-full bg--primary text-whhite font-black flex-center justify-center text-sm" id="userInitial" >
+                            <div class="size-8 rounded-full bg-primary text-white font-black flex items-center justify-center text-sm" id="userInitial">
                                 U
                             </div>
                             <div class="text-left">
                                 <p id="userNameDisplay" class="text-sm font-bold text-gray-900 dark:text-white  leading-tight">User</p>
-                                <p id="userRooleDisplay" class="text-[11px] font-semibold text-gray-500 capitalize">Member</p>
+                                <p id="userEmailDisplay" class="text-[11px] text-gray-500"></p>
+                                <p id="userRoleDisplay" class="text-[11px] font-semibold text-gray-500 capitalize">Member</p>
                             </div>
                             <div>
                                 <button type="button" id="signOutBtn" title="Sign Out"
@@ -356,7 +357,7 @@
 
                         <!-- 5. Logout Button -->
                         <div class="pt-4">
-                            <button class="w-full py-3.5 bg-red-50 hover:bg-red-100 dark:bg-red-900/20 dark:hover:bg-red-900/40 text-red-600 dark:text-red-400 font-bold rounded-2xl border border-red-200 dark:border-red-800/40 transition-colors flex items-center justify-center gap-2">
+                            <button type="button" id="logoutButton" class="hidden w-full py-3.5 bg-red-50 hover:bg-red-100 dark:bg-red-900/20 dark:hover:bg-red-900/40 text-red-600 dark:text-red-400 font-bold rounded-2xl border border-red-200 dark:border-red-800/40 transition-colors flex items-center justify-center gap-2">
                                 <span class="material-symbols-outlined">logout</span> Log Out
                             </button>
                         </div>
@@ -390,123 +391,117 @@
             </a>
         </nav>
     </div>
-    <script src="rentify-api.js"></script>
+    <script src="auth.js"></script>
     <script>
         (function () {
-            // --- Profile Page Backend Wiring ---
-            const AVATAR_PLACEHOLDER = 'https://ui-avatars.com/api/?name=User&background=135bec&color=fff&size=200';
+            const signInButton = document.getElementById('signInBtn');
+            const userProfileBadge = document.getElementById('userProfileBadge');
+            const userNameDisplay = document.getElementById('userNameDisplay');
+            const userEmailDisplay = document.getElementById('userEmailDisplay');
+            const userRoleDisplay = document.getElementById('userRoleDisplay');
+            const userInitial = document.getElementById('userInitial');
+            const headerUserName = document.getElementById('headerUserName');
+            const logoutButton = document.getElementById('logoutButton');
 
             function applyUserData(user) {
                 if (!user) return;
+                const fullName = user.fullName || user.name || user.email || 'User';
+                const firstName = fullName.split(/\s+/)[0];
+                const avatarUrl = user.avatarUrl || user.profilePictureUrl
+                    || `https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=135bec&color=fff&size=200`;
 
-                // Update all avatar <img> tags that have the hardcoded Google URL
+                signInButton.classList.add('hidden');
+                userProfileBadge.classList.remove('hidden');
+                userProfileBadge.classList.add('flex');
+                userNameDisplay.textContent = fullName;
+                userEmailDisplay.textContent = user.email || '';
+                userRoleDisplay.textContent = user.role || user.userRole || user.userType || 'Member';
+                userInitial.textContent = fullName.charAt(0).toUpperCase();
+                headerUserName.textContent = firstName;
+                logoutButton.classList.remove('hidden');
+
                 document.querySelectorAll('img[src*="lh3.googleusercontent.com"]').forEach(img => {
-                    img.src = user.avatarUrl || AVATAR_PLACEHOLDER;
+                    img.src = avatarUrl;
                 });
 
-                // Update the name span in the header (shows "James")
-                const headerNameSpan = document.querySelector('header span.text-sm.font-bold');
-                if (headerNameSpan) headerNameSpan.textContent = (user.fullName || '').split(' ')[0] || user.fullName;
-
-                // Update the sidebar h2 showing "James Mwangi"
-                const profileH2 = document.querySelector('aside h2');
-                if (profileH2) profileH2.textContent = user.fullName || 'User';
-
-                // --- Verification badge ---
                 const verificationBadgeContainer = document.querySelector('aside .mt-8.pt-8');
                 if (verificationBadgeContainer) {
-                    // Remove existing verification badge if any
                     const existingBadge = document.getElementById('identity-badge');
                     if (existingBadge) existingBadge.remove();
 
                     const badge = document.createElement('div');
                     badge.id = 'identity-badge';
                     badge.className = 'flex items-center justify-center gap-2 py-2 px-4 rounded-full text-xs font-bold mb-3';
+                    const verified = user.identityStatus === 'VERIFIED_IDENTITY';
+                    badge.classList.add(...(verified
+                        ? ['bg-green-100', 'text-green-700', 'dark:bg-green-900/40', 'dark:text-green-400']
+                        : ['bg-amber-100', 'text-amber-700', 'dark:bg-amber-900/40', 'dark:text-amber-400', 'cursor-pointer']));
 
-                    if (user.identityStatus === 'VERIFIED_IDENTITY') {
-                        badge.className += ' bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400';
-                        badge.innerHTML = '<span class="material-symbols-outlined text-sm">verified_user</span> Identity Verified';
+                    const icon = document.createElement('span');
+                    icon.className = 'material-symbols-outlined text-sm';
+                    icon.textContent = verified ? 'verified_user' : 'pending';
+                    badge.append(icon);
+                    if (verified) {
+                        badge.append(document.createTextNode('Identity Verified'));
                     } else {
-                        badge.className += ' bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400 cursor-pointer';
-                        badge.innerHTML = '<span class="material-symbols-outlined text-sm">pending</span> <a href="upload.html" class="underline">Pending Verification</a>';
+                        const link = document.createElement('a');
+                        link.href = 'upload.html';
+                        link.className = 'underline';
+                        link.textContent = 'Pending Verification';
+                        badge.append(link);
                     }
                     verificationBadgeContainer.insertBefore(badge, verificationBadgeContainer.firstChild);
                 }
 
-                // --- Agent status badge ---
                 if (user.agentStatus === 'VERIFIED_AGENT') {
-                    const existingAgentBadge = document.getElementById('agent-badge');
-                    if (!existingAgentBadge) {
+                    const verificationBadgeContainer = document.querySelector('aside .mt-8.pt-8');
+                    if (verificationBadgeContainer && !document.getElementById('agent-badge')) {
                         const agentBadge = document.createElement('div');
                         agentBadge.id = 'agent-badge';
                         agentBadge.className = 'flex items-center justify-center gap-2 py-2 px-4 rounded-full text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400 mt-2';
-                        agentBadge.innerHTML = '<span class="material-symbols-outlined text-sm">real_estate_agent</span> Verified Agent';
-                        const h2 = document.querySelector('aside h2');
-                        if (h2) h2.insertAdjacentElement('afterend', agentBadge);
+                        const agentIcon = document.createElement('span');
+                        agentIcon.className = 'material-symbols-outlined text-sm';
+                        agentIcon.textContent = 'real_estate_agent';
+                        agentBadge.append(agentIcon, document.createTextNode('Verified Agent'));
+                        verificationBadgeContainer.insertBefore(agentBadge, verificationBadgeContainer.firstChild);
                     }
                 }
             }
 
-            const sigInBtn = document.getElementById("signBtn");
-            const userProfileBadge = document.getElementById("userProfileBadge");
-            const userNameDisplay = document.getElementById("userNameDisplay");
-            const userRoleDisplay = document.getElementById("userRoleDisplay");
-            const userInitial = document.getElementById("userInitial");
-            const signOutBtn = document.getElementById("signOutBtn");
-
-            function loadUserSession() {
-                const savedUser = JSON.parse(localStorage.getItem("rentidyuser"));
-            
-                if(savedUser && savedUser.name) {
-                    //hide siggn In button, shhow uuser info
-                    signInBtn.classList.add("hidden");
-                    userProfileBadge.classList.remove("hidden");
-                }
+            function showSignedOut() {
+                signInButton.classList.remove('hidden');
+                userProfileBadge.classList.add('hidden');
+                userProfileBadge.classList.remove('flex');
+                headerUserName.textContent = 'My Account';
+                logoutButton.classList.add('hidden');
             }
 
             async function loadUserProfile() {
-                // 1. Try loading from localStorage first for immediate render
-                const cached = typeof RentifyAPI !== 'undefined' ? RentifyAPI.getCurrentUser() : null;
-                if (cached) applyUserData(cached);
+                const cachedUser = window.RentifyAuth.getCurrentUser();
+                const hasToken = Boolean(localStorage.getItem('rentify_token'));
 
-                // 2. Fetch live from backend
+                if (cachedUser) applyUserData(cachedUser);
+                else showSignedOut();
+
+                if (!hasToken && !cachedUser) return;
+
                 try {
-                    const token = localStorage.getItem('rentify_token');
-                    const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
-                    const res = await fetch('http://localhost:8080/api/auth/me', { headers });
-                    if (res.ok) {
-                        const user = await res.json();
-                        applyUserData(user);
-                        // Update cache
-                        try { localStorage.setItem('rentify_user', JSON.stringify(user)); } catch (e) {}
+                    applyUserData(await window.RentifyAuth.fetchCurrentUser());
+                } catch (error) {
+                    if (error.status === 401 || error.status === 403) {
+                        window.RentifyAuth.signOut();
+                        showSignedOut();
                     }
-                } catch (e) {
-                    // Backend unreachable - already applied cached data above
                 }
             }
 
-            // --- Logout button wiring ---
-            const logoutBtn = document.querySelector('button span.material-symbols-outlined');
-            const logoutBtnEl = logoutBtn ? logoutBtn.closest('button') : null;
-            if (logoutBtnEl && logoutBtnEl.textContent.includes('Log Out')) {
-                logoutBtnEl.addEventListener('click', () => {
-                    localStorage.removeItem('rentify_user');
-                    localStorage.removeItem('rentify_token');
-                    window.location.href = 'index.html';
-                });
-            } else {
-                // Fallback: wire any button with "Log Out" text
-                document.querySelectorAll('button').forEach(btn => {
-                    if (btn.textContent.trim().includes('Log Out')) {
-                        btn.addEventListener('click', () => {
-                            localStorage.removeItem('rentify_user');
-                            localStorage.removeItem('rentify_token');
-                            window.location.href = 'index.html';
-                        });
-                    }
-                });
+            function signOut() {
+                window.RentifyAuth.signOut();
+                window.location.assign('index.html');
             }
 
+            document.getElementById('signOutBtn').addEventListener('click', signOut);
+            logoutButton.addEventListener('click', signOut);
             loadUserProfile();
         })();
     </script>
