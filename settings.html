@@ -451,6 +451,7 @@
         const requestedTab = new URLSearchParams(window.location.search).get('tab');
         if (requestedTab && availableTabs.has(requestedTab)) {
             switchTab(requestedTab);
+            document.getElementById('settings-sidebar').classList.add('hidden');
         }
 
         // Theme Switcher Functionality
