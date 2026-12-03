@@ -21,64 +21,65 @@
             },
         }
     </script>
-    <script src="upload.js" defer></script>
+    <script src="app.js" defer></script>
 </head>
 
 <body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 min-h-screen"
-data-api-base="http://localhost:8080">
-<div id="app-container" class="bg-white dark:bg-[#101622] min-h-screen relative flex flex-col">
+    data-api-base="http://localhost:8080">
+    <div id="app-container" class="bg-white dark:bg-[#101622] min-h-screen relative flex flex-col">
 
-    <header class="p-6 md:p-12 flex  items-center justify-between">
-        <a href="oonnboarding.html"
-        class="size-12 flex items-center justify-center rounded-2xl bg-gray-100 dark:gray-800 text-gray-500 hover:text-primary  transition-all shadow-sm">
-        <span class="material-symbols-outlined">arrow_back</span>
-    </a>
-    <div class="text-center">
-        <h2 class="text-xl font-black">Identity Verification</h2>
-        <div class="flex items-center gap-2 justify-center mt-2">
-            <div class="h-1.5 w-12 bg-primary rounded-full"></div>
-            <div class="h-1.5 w-12 bg-gray-200 dark-gray-800 rounded-full"></div>
-        </div>
-    </div>
-    <div class="text-primary font-black text-lg">Step 1</div>
-    </header>
+        <header class="p-6 md:p-12 flex items-center justify-between">
+            <a href="onboarding.html"
+                class="size-12 flex items-center justify-center rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-500 hover:text-primary transition-all shadow-sm">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <div class="text-center">
+                <h2 class="text-xl font-black">Identity Verification</h2>
+                <div class="flex items-center gap-2 justify-center mt-2">
+                    <div class="h-1.5 w-12 bg-primary rounded-full"></div>
+                    <div class="h-1.5 w-12 bg-gray-200 dark:bg-gray-800 rounded-full"></div>
+                </div>
+            </div>
+            <div class="text-primary font-black text-lg">Step 1</div>
+        </header>
 
-    <main class="flex-1 max-w-2xl mx-autoo p-6  md-p-8 space-y-2 pb-32">
-        <div class="text-center space-y-2">
-            <h1 class="text-3xl md:text-5xl font-black">Upload ID</h1>
-            <p class="text-gray-500 font-nedium">We need to confirm your identity to issue the verification badge.</p>
-        </div>
-
-        <form id="kyc-form" class="space-y-8">
-            <div class="spacce-y-4">
-                <label for="id-number" class="text-sm font-black upperrcase tracking-widest text-primary ml
-                -1">National ID
-            </label>
-            <input id="id-number" name="documentNumber" type="text" required
-            class="w-full bg-gray-50 dark:bg-gray-800/50 borrder-2 border-gray-100 dark:border-gray-800 rounded-3xl p-6 text-xl font-bold focus:border-primary focus:ring-primary/5 transition-all outline-none"
-            placeholder="Enter ID number..." />
+        <main class="flex-1 max-w-2xl mx-auto w-full p-6 md:p-8 space-y-12 pb-32">
+            <div class="text-center space-y-2">
+                <h1 class="text-3xl md:text-5xl font-black">Upload ID and License</h1>
+                <p class="text-gray-500 font-medium">We need to confirm your identity to issue the verification badge.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <!--Front Document-->
-                <label for="id-front-input" id="id-front-dropzone"
-                class="relative overflow-hidden aspect-[4/3] bg-gray-100 dark:gray-800/50 rounded=[32px]  border-gray-200 dark:border-gray-800 flex flex-col items-center justify-center gap-4 hover:border-primary hover:bg-primary transition-all cursor-pointer">
-                    <img id="id-font-preview" alt="ID Document Front Preview"
-                    class="hidden absolute inset-0 w-full h-full obbject-cover" />
-                    <div id="id-front-placeholder" class="flex flex-col items-center gap-3 z-10 px-4 text-center" >
-                        <div class="size-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-400 group-hover:text-primary shadow-xl transition-all">
-                            <span class="material-symbols-outlined text-3xl">add_a_photo</span>
-                        </div>
-                        <p
-                        class="text-sm font-black uppercase tracking-widest text-gray-400 group-hover:text-primary transition-colors" >
-                            ID Document Front
-                        </p>
-                    </div>
-                    <input id="id-front-input" name="frontImage" type="file" accept="image/jpeg,image/png,image/webp"
-                    class="sr-only" required />
-                </label>
+            <form id="kyc-form" class="space-y-8" novalidate>
+                <div class="space-y-4">
+                    <label for="id-number" class="text-sm font-black uppercase tracking-widest text-primary ml-1">
+                        National ID / Passport Number
+                    </label>
+                    <input id="id-number" name="documentNumber" type="text" required
+                        class="w-full bg-gray-50 dark:bg-gray-800/50 border-2 border-gray-100 dark:border-gray-800 rounded-3xl p-6 text-xl font-bold focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all outline-none"
+                        placeholder="Enter number..." />
+                </div>
 
-                <!-- Back Document -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Front Document -->
+                    <label for="id-front-input" id="id-front-dropzone"
+                        class="relative overflow-hidden aspect-[4/3] bg-gray-100 dark:bg-gray-800/50 rounded-[32px] border-4 border-dashed border-gray-200 dark:border-gray-800 flex flex-col items-center justify-center gap-4 hover:border-primary group transition-all cursor-pointer">
+                        <img id="id-front-preview" alt="ID Document Front Preview"
+                            class="hidden absolute inset-0 w-full h-full object-cover" />
+                        <div id="id-front-placeholder" class="flex flex-col items-center gap-3 z-10 px-4 text-center">
+                            <div
+                                class="size-16 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-400 group-hover:text-primary shadow-xl transition-all">
+                                <span class="material-symbols-outlined text-3xl">add_a_photo</span>
+                            </div>
+                            <p
+                                class="text-sm font-black uppercase tracking-widest text-gray-400 group-hover:text-primary transition-colors">
+                                ID Document Front
+                            </p>
+                        </div>
+                        <input id="id-front-input" name="frontImage" type="file" accept="image/jpeg,image/png,image/webp"
+                            class="sr-only" required />
+                    </label>
+
+                    <!-- Back Document -->
                     <label for="id-back-input" id="id-back-dropzone"
                         class="relative overflow-hidden aspect-[4/3] bg-gray-100 dark:bg-gray-800/50 rounded-[32px] border-4 border-dashed border-gray-200 dark:border-gray-800 flex flex-col items-center justify-center gap-4 hover:border-primary group transition-all cursor-pointer">
                         <img id="id-back-preview" alt="ID Document Back Preview"
@@ -98,7 +99,7 @@ data-api-base="http://localhost:8080">
                     </label>
                 </div>
 
-            <p id="form-error" class="hidden text-sm font-semibold text-red-600 dark:text-red-400 text-center"></p>
+                <p id="form-error" class="hidden text-sm font-semibold text-red-600 dark:text-red-400 text-center"></p>
 
                 <div
                     class="fixed md:relative bottom-0 left-0 right-0 p-6 bg-white/90 dark:bg-[#101622]/90 backdrop-blur-xl md:bg-transparent md:p-0 z-50">
