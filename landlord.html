@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rentify - Landlord & Agent Portal</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -27,7 +27,7 @@
             },
         }
     </script>
-    <script src="app.js" defer></script>
+    <script src="landlord.js" defer></script>
 </head>
 
 <body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 min-h-screen pb-24 md:pb-0">
@@ -35,7 +35,7 @@
 
         <!-- Desktop Navigation Header -->
         <header
-            class="hidden md:flex sticky top-0 z-40 bg-white/90 dark:bg-[#101622]/90 backdrop-blur-xl border-b border-gray-100 dark:border-gray-800 px-8 py-4 items-center justify-between">
+            class="hidden md:flex sticky top-0 z-50 bg-white/90 dark:bg-[#101622]/90 backdrop-blur-xl border-b border-gray-100 dark:border-gray-800 px-8 py-4 items-center justify-between">
             <div class="flex items-center gap-2">
                 <a href="index.html" class="flex items-center gap-2 group">
                     <div
@@ -43,7 +43,6 @@
                         <span class="material-symbols-outlined text-white text-2xl">home_work</span>
                     </div>
                     <h1 class="text-2xl font-bold tracking-tight">Rentify</h1>
-                    <span class="ml-2 text-xs font-bold uppercase tracking-wider bg-primary/10 text-primary px-2.5 py-1 rounded-full">Landlord Portal</span>
                 </a>
             </div>
 
@@ -52,29 +51,25 @@
                     class="text-gray-500 hover:text-primary transition-colors font-medium">Homepage</a>
                 <a href="#units-section"
                     class="text-gray-500 hover:text-primary transition-colors font-medium">My Units</a>
-                <a href="#viewings-section"
-                    class="text-gray-500 hover:text-primary transition-colors font-medium flex items-center gap-1.5">
-                    Viewings
-                    <span id="nav-viewing-badge" class="bg-primary text-white text-[11px] font-bold px-2 py-0.5 rounded-full">2</span>
+                <a href="#viewings-section" class="text-gray-500 hover:text-primary transition-colors font-medium">Viewings
+                <span id="nav-viewing-badge" class="bg-primary text-white texxt-[11px] font-bold px-2 py-0.5 rounded-full">2</span>
                 </a>
-                <a href="chat.html"
-                    class="text-gray-500 hover:text-primary transition-colors font-medium flex items-center gap-1.5">
-                    Messages
+                <a href="chat.html" class="text-gray-500 hover:text-primary transition-colors font-medium">Messages
                     <span class="bg-green-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">3</span>
                 </a>
             </nav>
 
             <div class="flex items-center gap-4">
                 <button onclick="openUploadModal()"
-                    class="bg-primary text-white text-sm font-bold px-4 py-2.5 rounded-full hover:scale-105 transition-all shadow-md shadow-primary/20 flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-lg">add</span>
+                class="bg-primary text-white ttext-sm font-bold px-4 py-2.5 rounded-full hover:scale-105 transition-all shadow-md shadow-primary/20 flex items-center gap-1.5" >
+                    <span class="material-symbols-outlined">upload</span>
                     List Unit
                 </button>
                 <a href="profile.html"
                     class="flex items-center gap-2 bg-primary/10 text-primary p-1 pr-4 rounded-full border border-primary/20">
                     <div class="size-8 rounded-full overflow-hidden">
                         <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0WBI3Zsk8CoNujzvZLFNYa55VlCKsC-PgS8OykghBr2dIoDRpmDhsZZGFeCSAAljCS1SY3iYHPblE9nFHhSkLLjVlqzuw-VVNfJbQ62bjUurZFCCuDJGw4d-_awUQgCtLtOZ0eWc2x6LPe9epEt6dfhVCcOgJHrQmPUDVJ5MvXLDL1L8BNQJS3qIFgu9QOfUUZeZltgI1GzA_C5nmxpSoX8KKlrjWlw-9NT4KmbLXbYknDgsJSHziHJ6AwFGYPRj_VY6rwzJ0sM"
-                            class="w-full h-full object-cover" alt="James Mwangi">
+                            class="w-full h-full object-cover">
                     </div>
                     <span class="text-sm font-bold">James</span>
                 </a>
@@ -82,654 +77,112 @@
         </header>
 
         <main class="flex-1 max-w-7xl mx-auto w-full p-4 md:p-8">
-            <div class="flex flex-col lg:flex-row gap-8">
+            <div class="flex flex-col md:flex-row gap-8">
                 <!-- Sidebar -->
-                <aside class="w-full lg:w-80 space-y-6 shrink-0">
+                <aside class="w-full md:w-80 space-y-4">
                     <div
                         class="bg-white dark:bg-gray-800/50 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 text-center">
-                        <div class="relative size-28 mx-auto mb-5">
+                        <div class="relative size-32 mx-auto mb-6">
                             <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0WBI3Zsk8CoNujzvZLFNYa55VlCKsC-PgS8OykghBr2dIoDRpmDhsZZGFeCSAAljCS1SY3iYHPblE9nFHhSkLLjVlqzuw-VVNfJbQ62bjUurZFCCuDJGw4d-_awUQgCtLtOZ0eWc2x6LPe9epEt6dfhVCcOgJHrQmPUDVJ5MvXLDL1L8BNQJS3qIFgu9QOfUUZeZltgI1GzA_C5nmxpSoX8KKlrjWlw-9NT4KmbLXbYknDgsJSHziHJ6AwFGYPRj_VY6rwzJ0sM"
-                                class="w-full h-full object-cover rounded-full ring-4 ring-primary/20" alt="James Mwangi">
+                                class="w-full h-full object-cover rounded-full ring-4 ring-primary/20">
                             <div
-                                class="absolute bottom-1 right-1 bg-primary text-white p-1 rounded-full border-2 border-white dark:border-gray-800 flex items-center justify-center" title="Verified Landlord">
+                                class="absolute bottom-1 right-1 bg-primary text-white p-1 rounded-full border-2 border-white dark:border-gray-800 flex items-center justify-center">
                                 <span class="material-symbols-outlined text-sm">verified</span>
                             </div>
                         </div>
                         <h2 class="text-2xl font-bold">James Mwangi</h2>
-                        <p class="text-gray-500 font-medium text-sm">Verified Landlord &amp; Agent</p>
-                        <div class="mt-3 inline-flex items-center gap-1.5 bg-green-500/10 text-green-600 dark:text-green-400 text-xs font-bold px-3 py-1 rounded-full">
-                            <span class="size-2 rounded-full bg-green-500 animate-pulse"></span>
-                            85% Occupancy Rate
-                        </div>
+                        <p class="text-gray-500 font-medium">Portfolio Manager</p>
 
-                        <div class="mt-7 pt-7 border-t border-gray-100 dark:border-gray-800 flex flex-col gap-3">
-                            <button onclick="openUploadModal()"
+                        <div class="mt-8 pt-8 border-t border-gray-100 dark:border-gray-800 flex flex-col gap-3">
+                            <a href="onboarding.html"
                                 class="w-full bg-primary text-white font-bold py-4 rounded-2xl hover:scale-[1.02] transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
-                                <span class="material-symbols-outlined text-xl">add_home_work</span>
-                                Upload Available Unit
-                            </button>
-                            <a href="chat.html"
+                                <span class="material-symbols-outlined text-xl">verified_user</span>
+                                Become an Agent
+                            </a>
+                            <a href="admin.html"
                                 class="w-full bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white font-bold py-4 rounded-2xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-all flex items-center justify-center gap-2">
-                                <span class="material-symbols-outlined text-xl">forum</span>
-                                Open Tenant Chats
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Quick Tenant Chats Widget -->
-                    <div class="bg-white dark:bg-gray-800/50 p-6 rounded-3xl border border-gray-100 dark:border-gray-800">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="font-bold text-lg">Tenant Messages</h3>
-                            <a href="chat.html" class="text-xs font-bold text-primary hover:underline">View All</a>
-                        </div>
-                        <div class="space-y-3">
-                            <a href="chat.html" class="flex items-center gap-3 p-3 rounded-2xl bg-primary/5 border border-primary/10 hover:bg-primary/10 transition-colors">
-                                <div class="size-11 rounded-full bg-primary/20 text-primary font-bold flex items-center justify-center shrink-0">
-                                    AM
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center justify-between">
-                                        <p class="font-bold text-sm truncate">Amina Mohamed</p>
-                                        <span class="text-[11px] text-primary font-bold">2m ago</span>
-                                    </div>
-                                    <p class="text-xs text-gray-500 truncate mt-0.5">Is parking included for Unit 4B?</p>
-                                </div>
-                                <span class="size-2.5 rounded-full bg-primary shrink-0"></span>
-                            </a>
-
-                            <a href="chat.html" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-                                <div class="size-11 rounded-full bg-amber-500/20 text-amber-600 font-bold flex items-center justify-center shrink-0">
-                                    DK
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center justify-between">
-                                        <p class="font-bold text-sm truncate">David Kamau</p>
-                                        <span class="text-[11px] text-gray-400">1h ago</span>
-                                    </div>
-                                    <p class="text-xs text-gray-500 truncate mt-0.5">Can we reschedule to 4:00 PM?</p>
-                                </div>
-                                <span class="size-2.5 rounded-full bg-primary shrink-0"></span>
-                            </a>
-
-                            <a href="chat.html" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-                                <div class="size-11 rounded-full bg-emerald-500/20 text-emerald-600 font-bold flex items-center justify-center shrink-0">
-                                    SW
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center justify-between">
-                                        <p class="font-bold text-sm truncate">Sarah Wanjiku</p>
-                                        <span class="text-[11px] text-gray-400">Yesterday</span>
-                                    </div>
-                                    <p class="text-xs text-gray-500 truncate mt-0.5">Thanks for the tour of Palm Villas!</p>
-                                </div>
+                                <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+                                Admin Console
                             </a>
                         </div>
                     </div>
                 </aside>
 
-                <!-- Main Dashboard Content -->
+                <!-- Content Area -->
                 <div class="flex-1 space-y-8">
-                    <!-- KPI Cards -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                        <div class="bg-primary text-white p-7 rounded-3xl relative overflow-hidden group">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-primary text-white p-8 rounded-3xl relative overflow-hidden group">
                             <div
                                 class="absolute -right-8 -bottom-8 opacity-10 group-hover:scale-110 transition-transform">
-                                <span class="material-symbols-outlined !text-9xl">apartment</span>
+                                <span class="material-symbols-outlined !text-9xl">visibility</span>
                             </div>
-                            <p class="text-xs font-bold uppercase tracking-widest opacity-80">Listed Units</p>
-                            <div class="flex items-baseline gap-3 mt-2">
-                                <h3 id="stat-total-units" class="text-4xl font-black">14</h3>
-                                <span id="stat-vacant-units" class="text-sm font-semibold opacity-90">(4 Vacant)</span>
-                            </div>
-                            <p class="text-xs font-bold mt-4 bg-white/20 w-fit px-2.5 py-1 rounded-full">12,482 Listing Views</p>
+                            <p class="text-sm font-bold uppercase tracking-widest opacity-80">Total Views</p>
+                            <h3 class="text-4xl font-black mt-2">12,482</h3>
+                            <p class="text-xs font-bold mt-4 bg-white/20 w-fit px-2 py-1 rounded-full">+12% Since last
+                                month</p>
                         </div>
-
                         <div
-                            class="bg-white dark:bg-gray-800 p-7 rounded-3xl border border-gray-100 dark:border-gray-700 group">
-                            <div class="flex items-center justify-between">
-                                <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">Homepage Boosts</p>
-                                <span class="material-symbols-outlined text-amber-500 bg-amber-500/10 p-2 rounded-xl text-xl">bolt</span>
-                            </div>
-                            <h3 id="stat-boosted-units" class="text-4xl font-black mt-2">1</h3>
-                            <p class="text-xs text-amber-500 font-bold mt-4">KES 200 / Day Rate</p>
+                            class="bg-white dark:bg-gray-800 p-8 rounded-3xl border border-gray-100 dark:border-gray-700 group">
+                            <p class="text-sm text-gray-400 font-bold uppercase tracking-widest">Bookings</p>
+                            <h3 class="text-4xl font-black mt-2">28</h3>
+                            <p class="text-xs text-green-500 font-bold mt-4">Active Schedule</p>
                         </div>
-
                         <div
-                            class="bg-white dark:bg-gray-800 p-7 rounded-3xl border border-gray-100 dark:border-gray-700 group sm:col-span-2 xl:col-span-1">
-                            <div class="flex items-center justify-between">
-                                <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">Viewing Requests</p>
-                                <span class="material-symbols-outlined text-green-500 bg-green-500/10 p-2 rounded-xl text-xl">event_available</span>
-                            </div>
-                            <h3 id="stat-pending-viewings" class="text-4xl font-black mt-2">2</h3>
-                            <p class="text-xs text-green-500 font-bold mt-4">Awaiting Your Confirmation</p>
+                            class="bg-white dark:bg-gray-800 p-8 rounded-3xl border border-gray-100 dark:border-gray-700 group">
+                            <p class="text-sm text-gray-400 font-bold uppercase tracking-widest">Revenue</p>
+                            <h3 class="text-4xl font-black mt-2">$2,450</h3>
+                            <p class="text-xs text-green-500 font-bold mt-4">Growth +8%</p>
                         </div>
                     </div>
 
-                    <!-- Section 1: Viewing Schedule Requests -->
-                    <section id="viewings-section" class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h3 class="text-2xl font-bold">Viewing Schedules</h3>
-                                <p class="text-sm text-gray-500">Approve or reschedule property tour requests from prospective tenants.</p>
+                    <h3 class="text-2xl font-bold">Recent Activity</h3>
+                    <div
+                        class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden">
+                        <div
+                            class="p-6 border-b border-gray-50 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors flex items-center gap-6">
+                            <div
+                                class="size-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-3xl">calendar_month</span>
                             </div>
-                            <span class="text-xs font-bold bg-primary/10 text-primary px-3 py-1.5 rounded-full">This Week</span>
-                        </div>
-
-                        <div id="viewing-requests-list"
-                            class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden divide-y divide-gray-100 dark:divide-gray-700">
-                            
-                            <!-- Viewing Request 1 -->
-                            <div class="p-6 hover:bg-gray-50/80 dark:hover:bg-gray-700/30 transition-colors flex flex-col sm:flex-row sm:items-center gap-5">
-                                <div
-                                    class="size-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center shrink-0">
-                                    <span class="material-symbols-outlined text-3xl">calendar_month</span>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        <p class="font-bold text-lg">Amina Mohamed</p>
-                                        <span class="viewing-status text-xs font-bold bg-amber-500/10 text-amber-600 px-2.5 py-0.5 rounded-full">Pending</span>
-                                    </div>
-                                    <p class="text-gray-500 text-sm mt-1">
-                                        Tour for <b class="text-gray-800 dark:text-gray-200">Silver Towers — Unit 4B</b> • Tomorrow, 10:30 AM
-                                    </p>
-                                </div>
-                                <div class="flex items-center gap-2 shrink-0">
-                                    <button onclick="handleViewingAction(this, 'accepted')"
-                                        class="action-btn bg-primary text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:scale-105 transition-all">
-                                        Accept
-                                    </button>
-                                    <button onclick="handleViewingAction(this, 'declined')"
-                                        class="action-btn bg-gray-100 dark:bg-gray-700 text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
-                                        Decline
-                                    </button>
-                                    <a href="chat.html" title="Message Tenant"
-                                        class="p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-500 hover:text-primary hover:border-primary transition-colors">
-                                        <span class="material-symbols-outlined text-xl block">chat</span>
-                                    </a>
-                                </div>
+                            <div class="flex-1">
+                                <p class="font-bold text-lg">New Viewing Request</p>
+                                <p class="text-gray-500 text-sm mt-1">Tenant candidate for <b>Silver Towers Unit 4B</b>
+                                    tomorrow.</p>
                             </div>
-
-                            <!-- Viewing Request 2 -->
-                            <div class="p-6 hover:bg-gray-50/80 dark:hover:bg-gray-700/30 transition-colors flex flex-col sm:flex-row sm:items-center gap-5">
-                                <div
-                                    class="size-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center shrink-0">
-                                    <span class="material-symbols-outlined text-3xl">calendar_month</span>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        <p class="font-bold text-lg">David Kamau</p>
-                                        <span class="viewing-status text-xs font-bold bg-amber-500/10 text-amber-600 px-2.5 py-0.5 rounded-full">Pending</span>
-                                    </div>
-                                    <p class="text-gray-500 text-sm mt-1">
-                                        Tour for <b class="text-gray-800 dark:text-gray-200">Ocean Breeze Studio 2A</b> • Saturday, 2:00 PM
-                                    </p>
-                                </div>
-                                <div class="flex items-center gap-2 shrink-0">
-                                    <button onclick="handleViewingAction(this, 'accepted')"
-                                        class="action-btn bg-primary text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:scale-105 transition-all">
-                                        Accept
-                                    </button>
-                                    <button onclick="handleViewingAction(this, 'declined')"
-                                        class="action-btn bg-gray-100 dark:bg-gray-700 text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
-                                        Decline
-                                    </button>
-                                    <a href="chat.html" title="Message Tenant"
-                                        class="p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-500 hover:text-primary hover:border-primary transition-colors">
-                                        <span class="material-symbols-outlined text-xl block">chat</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                        </div>
-                    </section>
-
-                    <!-- Section 2: Available & Listed Units -->
-                    <section id="units-section" class="space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div>
-                                <h3 class="text-2xl font-bold">My Properties &amp; Units</h3>
-                                <p class="text-sm text-gray-500">Manage availability, rent pricing, and homepage ad priority.</p>
-                            </div>
-                            <button onclick="openUploadModal()"
-                                class="w-fit bg-primary/10 text-primary hover:bg-primary hover:text-white font-bold text-sm px-4 py-2.5 rounded-xl transition-colors flex items-center gap-1.5">
-                                <span class="material-symbols-outlined text-lg">add</span>
-                                Add New Unit
-                            </button>
-                        </div>
-
-                        <div id="units-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <!-- Unit Card 1 -->
-                            <div class="bg-white dark:bg-gray-800 rounded-3xl border-2 border-amber-400/60 dark:border-amber-500/40 overflow-hidden flex flex-col shadow-sm">
-                                <div class="relative h-48 bg-gray-200 dark:bg-gray-700">
-                                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80"
-                                        alt="Silver Towers Unit 4B" class="w-full h-full object-cover">
-                                    <div class="badge-container absolute top-4 left-4 flex flex-wrap gap-1.5">
-                                        <span class="unit-badge bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
-                                            Available Now
-                                        </span>
-                                        <span class="bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow flex items-center gap-1">
-                                            <span class="material-symbols-outlined text-sm">bolt</span>
-                                            Homepage Priority (5d)
-                                        </span>
-                                    </div>
-                                    <span class="absolute bottom-4 right-4 bg-black/70 backdrop-blur-md text-white text-sm font-bold px-3 py-1 rounded-xl">
-                                        KES 45,000 / mo
-                                    </span>
-                                </div>
-                                <div class="p-6 flex-1 flex flex-col justify-between">
-                                    <div>
-                                        <h4 class="font-bold text-lg">Silver Towers — Unit 4B</h4>
-                                        <p class="text-sm text-gray-500 flex items-center gap-1 mt-1">
-                                            <span class="material-symbols-outlined text-base">location_on</span>
-                                            Kilimani, Nairobi
-                                        </p>
-                                        <div class="flex items-center gap-4 text-xs font-semibold text-gray-500 mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
-                                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bed</span> 2 Beds</span>
-                                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bathtub</span> 2 Baths</span>
-                                            <span class="flex items-center gap-1 text-amber-600 dark:text-amber-400"><span class="material-symbols-outlined text-base">trending_up</span> 1,240 Views</span>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center gap-2 mt-5">
-                                        <button onclick="toggleUnitStatus(this)"
-                                            class="flex-1 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-xs font-bold py-2.5 rounded-xl transition-colors">
-                                            Mark as Occupied
-                                        </button>
-                                        <a href="chat.html"
-                                            class="px-3 py-2.5 rounded-xl bg-primary/10 text-primary text-xs font-bold hover:bg-primary hover:text-white transition-colors">
-                                            4 Inquiries
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Unit Card 2 -->
-                            <div class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col">
-                                <div class="relative h-48 bg-gray-200 dark:bg-gray-700">
-                                    <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80"
-                                        alt="Ocean Breeze Studio 2A" class="w-full h-full object-cover">
-                                    <div class="badge-container absolute top-4 left-4 flex flex-wrap gap-1.5">
-                                        <span class="unit-badge bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
-                                            Available Now
-                                        </span>
-                                    </div>
-                                    <span class="absolute bottom-4 right-4 bg-black/70 backdrop-blur-md text-white text-sm font-bold px-3 py-1 rounded-xl">
-                                        KES 22,000 / mo
-                                    </span>
-                                </div>
-                                <div class="p-6 flex-1 flex flex-col justify-between">
-                                    <div>
-                                        <h4 class="font-bold text-lg">Ocean Breeze Studio 2A</h4>
-                                        <p class="text-sm text-gray-500 flex items-center gap-1 mt-1">
-                                            <span class="material-symbols-outlined text-base">location_on</span>
-                                            Bofa Road, Kilifi
-                                        </p>
-                                        <div class="flex items-center gap-4 text-xs font-semibold text-gray-500 mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
-                                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bed</span> Studio</span>
-                                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bathtub</span> 1 Bath</span>
-                                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">visibility</span> 289 Views</span>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center gap-2 mt-5">
-                                        <button onclick="toggleUnitStatus(this)"
-                                            class="flex-1 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-xs font-bold py-2.5 rounded-xl transition-colors">
-                                            Mark Occupied
-                                        </button>
-                                        <a href="chat.html"
-                                            class="px-3 py-2.5 rounded-xl bg-primary/10 text-primary text-xs font-bold hover:bg-primary hover:text-white transition-colors">
-                                            2 Chats
-                                        </a>
-                                    </div>
-                                </div>
+                            <div class="flex gap-2">
+                                <button
+                                    class="bg-primary text-white font-bold px-6 py-3 rounded-xl hover:scale-105 transition-all">Accept</button>
+                                <button
+                                    class="bg-gray-100 dark:bg-gray-700 font-bold px-6 py-3 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">Decline</button>
                             </div>
                         </div>
-                    </section>
+                    </div>
                 </div>
             </div>
         </main>
 
         <!-- Mobile Bottom Nav -->
         <nav
-            class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-[#101622]/95 backdrop-blur-xl border-t border-gray-200 dark:border-gray-800 px-6 py-3 flex justify-between items-center z-40">
+            class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-[#101622]/95 backdrop-blur-xl border-t border-gray-200 dark:border-gray-800 px-8 py-3 flex justify-between items-center z-50">
             <a href="index.html" class="flex flex-col items-center gap-1 text-gray-400">
-                <span class="material-symbols-outlined text-[26px]">home</span>
+                <span class="material-symbols-outlined text-[28px]">home</span>
                 <span class="text-[10px] font-bold">Home</span>
             </a>
-            <button onclick="openUploadModal()" class="flex flex-col items-center gap-1 text-gray-400 hover:text-primary">
-                <span class="material-symbols-outlined text-[26px]">add_circle</span>
-                <span class="text-[10px] font-bold">List Unit</span>
-            </button>
-            <a href="chat.html" class="flex flex-col items-center gap-1 text-gray-400 relative">
-                <span class="material-symbols-outlined text-[26px]">chat_bubble</span>
-                <span class="text-[10px] font-bold">Chats</span>
-                <span class="absolute top-0 right-1 size-2 rounded-full bg-green-500"></span>
+            <a href="filters.html" class="flex flex-col items-center gap-1 text-gray-400">
+                <span class="material-symbols-outlined text-[28px]">explore</span>
+                <span class="text-[10px] font-bold">Explore</span>
+            </a>
+            <a href="chat.html" class="flex flex-col items-center gap-1 text-gray-400">
+                <span class="material-symbols-outlined text-[28px]">chat_bubble</span>
+                <span class="text-[10px] font-bold">Chat</span>
             </a>
             <a href="profile.html" class="flex flex-col items-center gap-1 text-primary">
                 <span
-                    class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1">dashboard</span>
-                <span class="text-[10px] font-bold">Portal</span>
+                    class="material-symbols-outlined text-[28px] font-variation-settings: 'FILL' 1">account_circle</span>
+                <span class="text-[10px] font-bold">Profile</span>
             </a>
         </nav>
     </div>
-
-    <!-- Upload Available Unit Modal with Per-Day Homepage Priority Option -->
-    <div id="upload-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white dark:bg-gray-900 w-full max-w-lg rounded-3xl border border-gray-100 dark:border-gray-800 p-6 md:p-8 shadow-2xl my-8">
-            <div class="flex items-center justify-between mb-5">
-                <div class="flex items-center gap-2.5">
-                    <div class="bg-primary/10 text-primary p-2.5 rounded-2xl">
-                        <span class="material-symbols-outlined text-2xl">add_home_work</span>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold">Upload Available Unit</h3>
-                        <p class="text-xs text-gray-500">Add unit details &amp; optional homepage priority days</p>
-                    </div>
-                </div>
-                <button onclick="closeUploadModal()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
-                    <span class="material-symbols-outlined">close</span>
-                </button>
-            </div>
-
-            <form id="new-unit-form" onsubmit="publishUnit(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Property &amp; Unit Name</label>
-                    <input type="text" id="unit-title" required placeholder="e.g., Palm Residency — Apt 3C"
-                        class="w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-800 text-sm focus:border-primary focus:ring-primary">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Location / Neighborhood</label>
-                        <input type="text" id="unit-location" required placeholder="e.g., Mtwapa, Kilifi"
-                            class="w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-800 text-sm focus:border-primary focus:ring-primary">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Monthly Rent (KES)</label>
-                        <input type="number" id="unit-price" required placeholder="25000"
-                            class="w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-800 text-sm focus:border-primary focus:ring-primary">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Bedrooms</label>
-                        <select id="unit-beds" class="w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-800 text-sm focus:border-primary focus:ring-primary">
-                            <option value="Studio">Studio</option>
-                            <option value="1 Bed">1 Bedroom</option>
-                            <option value="2 Beds" selected>2 Bedrooms</option>
-                            <option value="3 Beds">3 Bedrooms</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Bathrooms</label>
-                        <select id="unit-baths" class="w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-800 text-sm focus:border-primary focus:ring-primary">
-                            <option value="1 Bath">1 Bath</option>
-                            <option value="2 Baths" selected>2 Baths</option>
-                            <option value="3 Baths">3 Baths</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Unit Photo</label>
-                    <label class="flex flex-col items-center justify-center border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl p-3.5 cursor-pointer hover:border-primary transition-colors">
-                        <span class="material-symbols-outlined text-2xl text-primary mb-0.5">cloud_upload</span>
-                        <span id="file-label" class="text-xs font-medium text-gray-500">Click to upload interior photo (JPG, PNG)</span>
-                        <input type="file" id="unit-photo" accept="image/*" class="hidden" onchange="previewFileName(this)">
-                    </label>
-                </div>
-
-                <!-- Homepage Priority Ad Option (KES 200 per unit per day) -->
-                <div class="bg-amber-500/5 border border-amber-500/25 rounded-2xl p-4 space-y-3">
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-2">
-                            <span class="material-symbols-outlined text-amber-500 text-xl">bolt</span>
-                            <div>
-                                <p class="text-sm font-bold">Homepage Priority Placement</p>
-                                <p class="text-xs text-gray-500">Rate: <strong class="text-amber-600 dark:text-amber-400">KES 200</strong> per unit / day</p>
-                            </div>
-                        </div>
-                        <label class="inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="enable-priority" onchange="togglePriorityCalculator()" class="sr-only peer">
-                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500 relative"></div>
-                        </label>
-                    </div>
-
-                    <div id="priority-calculator" class="hidden pt-2 border-t border-amber-500/20 space-y-3">
-                        <div class="flex items-center justify-between gap-4">
-                            <label for="priority-days" class="text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300">
-                                Number of Days
-                            </label>
-                            <div class="flex items-center gap-2">
-                                <button type="button" onclick="adjustDays(-1)"
-                                    class="size-8 rounded-xl bg-gray-100 dark:bg-gray-800 font-bold flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700">-</button>
-                                <input type="number" id="priority-days" min="1" max="90" value="3" oninput="calculatePriorityTotal()"
-                                    class="w-20 text-center rounded-xl border-gray-200 dark:border-gray-700 dark:bg-gray-800 text-sm font-bold focus:border-amber-500 focus:ring-amber-500">
-                                <button type="button" onclick="adjustDays(1)"
-                                    class="size-8 rounded-xl bg-gray-100 dark:bg-gray-800 font-bold flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700">+</button>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between bg-white dark:bg-gray-800 px-4 py-3 rounded-xl border border-amber-500/20">
-                            <span class="text-xs font-semibold text-gray-500">
-                                <span id="calc-formula">3 days × KES 200</span>
-                            </span>
-                            <span id="calc-total" class="text-base font-black text-amber-600 dark:text-amber-400">KES 600</span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2">
-                            <select id="payment-method" class="rounded-xl border-gray-200 dark:border-gray-700 dark:bg-gray-800 text-xs font-semibold">
-                                <option value="mpesa">M-Pesa STK Push</option>
-                                <option value="card">Debit / Credit Card</option>
-                            </select>
-                            <input type="text" id="payment-phone" placeholder="e.g., 0712 345 678"
-                                class="rounded-xl border-gray-200 dark:border-gray-700 dark:bg-gray-800 text-xs">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pt-2 flex items-center gap-3">
-                    <button type="button" onclick="closeUploadModal()"
-                        class="flex-1 bg-gray-100 dark:bg-gray-800 font-bold py-3.5 rounded-2xl text-sm hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
-                        Cancel
-                    </button>
-                    <button type="submit" id="publish-submit-btn"
-                        class="flex-1 bg-primary text-white font-bold py-3.5 rounded-2xl text-sm hover:scale-[1.02] transition-all shadow-lg shadow-primary/20">
-                        Publish Unit
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <script>
-        const RATE_PER_DAY = 200;
-
-        function openUploadModal() {
-            const modal = document.getElementById('upload-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeUploadModal() {
-            const modal = document.getElementById('upload-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function previewFileName(input) {
-            const label = document.getElementById('file-label');
-            if (input.files && input.files[0]) {
-                label.textContent = input.files[0].name;
-            }
-        }
-
-        function togglePriorityCalculator() {
-            const enabled = document.getElementById('enable-priority').checked;
-            const calcBox = document.getElementById('priority-calculator');
-            const submitBtn = document.getElementById('publish-submit-btn');
-
-            if (enabled) {
-                calcBox.classList.remove('hidden');
-                calculatePriorityTotal();
-            } else {
-                calcBox.classList.add('hidden');
-                submitBtn.textContent = 'Publish Unit';
-                submitBtn.classList.add('bg-primary', 'shadow-primary/20');
-                submitBtn.classList.remove('bg-amber-500', 'shadow-amber-500/20');
-            }
-        }
-
-        function adjustDays(delta) {
-            const daysInput = document.getElementById('priority-days');
-            const current = parseInt(daysInput.value, 10) || 1;
-            daysInput.value = Math.max(1, Math.min(90, current + delta));
-            calculatePriorityTotal();
-        }
-
-        function calculatePriorityTotal() {
-            const enabled = document.getElementById('enable-priority').checked;
-            if (!enabled) return;
-
-            const daysInput = document.getElementById('priority-days');
-            const days = Math.max(1, parseInt(daysInput.value, 10) || 1);
-            daysInput.value = days;
-
-            const total = days * RATE_PER_DAY;
-            document.getElementById('calc-formula').textContent = `${days} ${days === 1 ? 'day' : 'days'} × KES ${RATE_PER_DAY}`;
-            document.getElementById('calc-total').textContent = `KES ${total.toLocaleString()}`;
-
-            const submitBtn = document.getElementById('publish-submit-btn');
-            submitBtn.textContent = `Pay KES ${total.toLocaleString()} & Publish`;
-            submitBtn.classList.remove('bg-primary', 'shadow-primary/20');
-            submitBtn.classList.add('bg-amber-500', 'shadow-amber-500/20');
-        }
-
-        function publishUnit(event) {
-            event.preventDefault();
-            const title = document.getElementById('unit-title').value;
-            const location = document.getElementById('unit-location').value;
-            const price = parseInt(document.getElementById('unit-price').value, 10) || 0;
-            const beds = document.getElementById('unit-beds').value;
-            const baths = document.getElementById('unit-baths').value;
-            const photoInput = document.getElementById('unit-photo');
-            const isPriority = document.getElementById('enable-priority').checked;
-            const days = Math.max(1, parseInt(document.getElementById('priority-days').value, 10) || 1);
-
-            let imageUrl = 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80';
-            if (photoInput.files && photoInput.files[0]) {
-                imageUrl = URL.createObjectURL(photoInput.files[0]);
-            }
-
-            const borderClass = isPriority
-                ? 'border-2 border-amber-400/60 dark:border-amber-500/40 shadow-sm'
-                : 'border border-gray-100 dark:border-gray-800';
-
-            const priorityBadge = isPriority
-                ? `<span class="bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow flex items-center gap-1">
-                       <span class="material-symbols-outlined text-sm">bolt</span>
-                       Homepage Priority (${days}d)
-                   </span>`
-                : '';
-
-            const grid = document.getElementById('units-grid');
-            const cardHTML = `
-                <div class="bg-white dark:bg-gray-800 rounded-3xl ${borderClass} overflow-hidden flex flex-col">
-                    <div class="relative h-48 bg-gray-200 dark:bg-gray-700">
-                        <img src="${imageUrl}" alt="${title}" class="w-full h-full object-cover">
-                        <div class="badge-container absolute top-4 left-4 flex flex-wrap gap-1.5">
-                            <span class="unit-badge bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
-                                Available Now
-                            </span>
-                            ${priorityBadge}
-                        </div>
-                        <span class="absolute bottom-4 right-4 bg-black/70 backdrop-blur-md text-white text-sm font-bold px-3 py-1 rounded-xl">
-                            KES ${price.toLocaleString()} / mo
-                        </span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h4 class="font-bold text-lg">${title}</h4>
-                            <p class="text-sm text-gray-500 flex items-center gap-1 mt-1">
-                                <span class="material-symbols-outlined text-base">location_on</span>
-                                ${location}
-                            </p>
-                            <div class="flex items-center gap-4 text-xs font-semibold text-gray-500 mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
-                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bed</span> ${beds}</span>
-                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bathtub</span> ${baths}</span>
-                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">visibility</span> 1 View</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2 mt-5">
-                            <button onclick="toggleUnitStatus(this)"
-                                class="flex-1 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-xs font-bold py-2.5 rounded-xl transition-colors">
-                                Mark Occupied
-                            </button>
-                            <a href="chat.html"
-                                class="px-3 py-2.5 rounded-xl bg-primary/10 text-primary text-xs font-bold hover:bg-primary hover:text-white transition-colors">
-                                0 Chats
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            grid.insertAdjacentHTML('afterbegin', cardHTML);
-
-            const totalEl = document.getElementById('stat-total-units');
-            totalEl.textContent = parseInt(totalEl.textContent, 10) + 1;
-
-            if (isPriority) {
-                const boostedEl = document.getElementById('stat-boosted-units');
-                boostedEl.textContent = parseInt(boostedEl.textContent, 10) + 1;
-            }
-
-            document.getElementById('new-unit-form').reset();
-            document.getElementById('priority-days').value = 3;
-            document.getElementById('file-label').textContent = 'Click to upload interior photo (JPG, PNG)';
-            togglePriorityCalculator();
-            closeUploadModal();
-        }
-
-        function handleViewingAction(button, status) {
-            const row = button.closest('.flex-col');
-            const badge = row.querySelector('.viewing-status');
-            const buttons = row.querySelectorAll('.action-btn');
-
-            buttons.forEach(btn => btn.remove());
-
-            if (status === 'accepted') {
-                badge.textContent = 'Confirmed';
-                badge.className = 'viewing-status text-xs font-bold bg-green-500/10 text-green-600 px-2.5 py-0.5 rounded-full';
-            } else {
-                badge.textContent = 'Declined';
-                badge.className = 'viewing-status text-xs font-bold bg-red-500/10 text-red-600 px-2.5 py-0.5 rounded-full';
-            }
-
-            const pendingEl = document.getElementById('stat-pending-viewings');
-            const navBadge = document.getElementById('nav-viewing-badge');
-            const nextCount = Math.max(0, parseInt(pendingEl.textContent, 10) - 1);
-            pendingEl.textContent = nextCount;
-            navBadge.textContent = nextCount;
-        }
-
-        function toggleUnitStatus(button) {
-            const card = button.closest('.rounded-3xl');
-            const badge = card.querySelector('.unit-badge');
-            const isAvailable = badge.textContent.trim() === 'Available Now';
-
-            if (isAvailable) {
-                badge.textContent = 'Occupied';
-                badge.classList.remove('bg-green-500');
-                badge.classList.add('bg-gray-700');
-                button.textContent = 'Mark Available';
-            } else {
-                badge.textContent = 'Available Now';
-                badge.classList.remove('bg-gray-700');
-                badge.classList.add('bg-green-500');
-                button.textContent = 'Mark Occupied';
-            }
-        }
-    </script>
 </body>
 
 </html>
