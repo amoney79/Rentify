@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rentify - Agent Onboarding</title>
+    <title>Rentify - Landlord & Agent Portal Access</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -15,13 +15,18 @@
             darkMode: "class",
             theme: {
                 extend: {
-                    colors: { "primary": "#135bec" },
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622"
+                    },
                     fontFamily: { "display": ["Inter", "sans-serif"] }
                 },
             },
         }
     </script>
     <script src="app.js" defer></script>
+    <script src="landlord-auth.js" defer></script>
 </head>
 
 <body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 min-h-screen">
@@ -30,79 +35,228 @@
         <!-- Desktop Header -->
         <header
             class="hidden md:flex sticky top-0 z-50 bg-white/90 dark:bg-[#101622]/90 backdrop-blur-xl border-b border-gray-100 dark:border-gray-800 px-8 py-4 items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2">
-                <div class="bg-primary p-2 rounded-xl flex items-center justify-center"><span
-                        class="material-symbols-outlined text-white text-2xl">home_work</span></div>
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div
+                    class="bg-primary p-2 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-white text-2xl">home_work</span>
+                </div>
                 <h1 class="text-2xl font-black tracking-tight">Rentify</h1>
+                <span class="ml-1.5 text-xs font-extrabold uppercase tracking-wider bg-primary/10 text-primary px-2.5 py-1 rounded-full">Partner Access</span>
             </a>
             <div class="flex items-center gap-4">
-                <a href="profile.html"
-                    class="text-gray-500 hover:text-primary transition-colors font-bold px-4 py-2">Back to Dashboard</a>
+                <a href="index.html"
+                    class="text-gray-500 hover:text-primary transition-colors font-bold px-4 py-2">Back to Marketplace</a>
             </div>
         </header>
 
-        <main class="flex-1 max-w-5xl mx-auto w-full p-6 md:p-12">
-            <div class="flex flex-col md:flex-row gap-12 items-center">
-                <!-- Visual Section -->
-                <div class="flex-1 w-full">
+        <!-- Mobile Header -->
+        <header class="md:hidden p-5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="bg-primary p-1.5 rounded-xl flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white text-xl">home_work</span>
+                </div>
+                <span class="text-xl font-black tracking-tight">Rentify</span>
+            </a>
+            <a href="index.html" class="text-xs font-bold text-gray-500 hover:text-primary">Marketplace</a>
+        </header>
+
+        <main class="flex-1 max-w-6xl mx-auto w-full p-6 md:p-12 flex items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
+
+                <!-- Left Column: Onboarding Value & Benefits (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
                     <div
-                        class="bg-primary/20 aspect-video md:aspect-square rounded-[48px] flex items-center justify-center relative overflow-hidden group shadow-2xl">
-                        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-1000 brightness-[0.4]"
+                        class="bg-primary/20 aspect-video lg:aspect-[4/3] rounded-[36px] flex items-center justify-center relative overflow-hidden group shadow-xl">
+                        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-1000 brightness-[0.42]"
                             style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDi9ekfuyG4ZMCQQeywG81RdUaioqR49I3Oe-jSXonJfbkYEP4rlBLilU1BquVH8iknox01NNg220loYWdJR3tFf7Ux4SXFy5Tu8aXtb8S1OfryWa2aK5xRaI75MNkskDAXfEczVeaMuhYZ9-WX_7_AVYL9OetEmRn4CFHEtB292qkS7KVj-eUxm72vPz4E__rDO4dkU7opd-YwiqjNR8uw5mB8PcIBMTSCy-q-48IiiW8c-fr3gfm7hOEQQ1q-VSRK06atuPFgO6s')">
                         </div>
-                        <div
-                            class="bg-primary p-6 rounded-3xl shadow-2xl shadow-primary/40 relative z-10 animate-bounce">
-                            <span class="material-symbols-outlined text-white !text-6xl font-black">verified</span>
+                        <div class="relative z-10 text-center p-6 space-y-3">
+                            <div class="bg-primary p-4 rounded-2xl shadow-xl shadow-primary/40 w-fit mx-auto">
+                                <span class="material-symbols-outlined text-white !text-4xl font-black">verified</span>
+                            </div>
+                            <p class="text-white font-black text-xl tracking-tight">Verified Partner Network</p>
+                            <p class="text-white/80 text-xs font-medium max-w-xs mx-auto">
+                                List vacant units, schedule property tours, and chat directly with verified tenants.
+                            </p>
                         </div>
                     </div>
-                </div>
 
-                <!-- Content Section -->
-                <div class="flex-1 space-y-8">
                     <div class="space-y-4">
                         <span
-                            class="bg-primary/10 text-primary px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest">Professional
-                            Growth</span>
-                        <h1 class="text-4xl md:text-6xl font-black leading-tight">Boost Your<br />Real Estate Business
+                            class="bg-primary/10 text-primary px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-widest">Landlords &amp; Agents</span>
+                        <h1 class="text-3xl md:text-4xl font-black leading-tight">
+                            Manage Units &amp; Fill Vacancies Faster
                         </h1>
-                        <p class="text-gray-500 text-lg md:text-xl font-medium leading-relaxed">Verified agents receive
-                            <b>3x more leads</b> and gain instant trust from potential tenants globally.</p>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-6">
+                    <div class="space-y-3.5">
                         <div
-                            class="bg-gray-50 dark:bg-gray-800/50 p-6 rounded-[32px] border border-gray-100 dark:border-gray-800 flex gap-6 items-center hover:border-primary transition-all">
+                            class="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-2xl border border-gray-100 dark:border-gray-800 flex gap-4 items-center">
                             <div
-                                class="size-14 bg-primary/20 rounded-2xl flex items-center justify-center text-primary shrink-0">
-                                <span class="material-symbols-outlined text-3xl">badge</span></div>
+                                class="size-11 bg-primary/15 rounded-xl flex items-center justify-center text-primary shrink-0">
+                                <span class="material-symbols-outlined text-2xl">badge</span>
+                            </div>
                             <div>
-                                <p class="text-lg font-bold">Exclusive Trust Badge</p>
-                                <p class="text-sm text-gray-500 font-medium">Appear verified on all your listings
-                                    instantly.</p>
+                                <p class="text-sm font-bold">Verified Trust Badge</p>
+                                <p class="text-xs text-gray-500">Quick ID &amp; selfie check unlocks full landlord tools.</p>
                             </div>
                         </div>
-                        <div
-                            class="bg-gray-50 dark:bg-gray-800/50 p-6 rounded-[32px] border border-gray-100 dark:border-gray-800 flex gap-6 items-center hover:border-primary transition-all">
-                            <div
-                                class="size-14 bg-primary/20 rounded-2xl flex items-center justify-center text-primary shrink-0">
-                                <span class="material-symbols-outlined text-3xl">trending_up</span></div>
-                            <div>
-                                <p class="text-lg font-bold">Priority Placement</p>
-                                <p class="text-sm text-gray-500 font-medium">Your listings stay at the top of search
-                                    results.</p>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div class="pt-8 flex flex-col sm:flex-row gap-4">
-                        <a href="upload.html"
-                            class="flex-1 bg-primary text-white font-black py-5 rounded-2xl text-center shadow-2xl shadow-primary/30 hover:scale-[1.05] transition-all text-lg">Get
-                            Started Now</a>
-                        <a href="profile.html"
-                            class="flex-1 bg-gray-100 dark:bg-gray-800 text-gray-500 font-bold py-5 rounded-2xl text-center hover:bg-gray-200 dark:hover:bg-gray-700 transition-all text-lg">Maybe
-                            Later</a>
+                        <div
+                            class="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-2xl border border-gray-100 dark:border-gray-800 flex gap-4 items-center">
+                            <div
+                                class="size-11 bg-primary/15 rounded-xl flex items-center justify-center text-primary shrink-0">
+                                <span class="material-symbols-outlined text-2xl">trending_up</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold">Homepage Priority Boosts</p>
+                                <p class="text-xs text-gray-500">Feature your vacant units on the homepage anytime.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Right Column: Auth Card (Login vs Create Account) (7 cols) -->
+                <div class="lg:col-span-7">
+                    <div
+                        class="bg-white dark:bg-gray-800/60 p-6 sm:p-10 rounded-[36px] border border-gray-100 dark:border-gray-800 shadow-xl space-y-6">
+
+                        <!-- Mode Switcher Tabs -->
+                        <div class="grid grid-cols-2 p-1.5 bg-gray-100 dark:bg-gray-900 rounded-2xl">
+                            <button type="button" id="tab-login" onclick="LandlordAuthUI.switchTab('login')"
+                                class="py-3 rounded-xl text-sm font-extrabold transition-all bg-white dark:bg-gray-800 text-primary shadow-sm">
+                                Partner Sign In
+                            </button>
+                            <button type="button" id="tab-register" onclick="LandlordAuthUI.switchTab('register')"
+                                class="py-3 rounded-xl text-sm font-bold transition-all text-gray-500 hover:text-gray-900 dark:hover:text-white">
+                                Create Account
+                            </button>
+                        </div>
+
+                        <!-- Alert Banner (Feedback for unverified/errors) -->
+                        <div id="auth-alert" class="hidden p-4 rounded-2xl text-xs font-bold flex items-start gap-2.5">
+                            <span id="auth-alert-icon" class="material-symbols-outlined text-lg shrink-0">info</span>
+                            <div class="flex-1">
+                                <p id="auth-alert-text"></p>
+                                <a id="auth-alert-link" href="upload.html" class="hidden underline mt-1 inline-block">
+                                    Continue to ID &amp; Face Verification →
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- FORM 1: Existing Landlord / Agent Login -->
+                        <form id="landlord-login-form" class="space-y-4">
+                            <div>
+                                <h2 class="text-2xl font-black">Welcome Back</h2>
+                                <p class="text-xs text-gray-500 mt-1">
+                                    Sign in to access your Landlord &amp; Agent Dashboard.
+                                </p>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Email Address</label>
+                                <input type="email" id="login-email" required placeholder="james.mwangi@rentify.co.ke"
+                                    class="w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-900 text-sm py-3.5 px-4 focus:border-primary focus:ring-primary">
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label class="text-xs font-bold uppercase tracking-wider text-gray-500">Password</label>
+                                    <a href="#" class="text-xs font-bold text-primary hover:underline">Forgot password?</a>
+                                </div>
+                                <input type="password" id="login-password" required placeholder="••••••••"
+                                    class="w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-900 text-sm py-3.5 px-4 focus:border-primary focus:ring-primary">
+                            </div>
+
+                            <button type="submit" id="login-submit-btn"
+                                class="w-full bg-primary text-white font-black py-4 rounded-2xl shadow-lg shadow-primary/25 hover:scale-[1.01] transition-all text-base flex items-center justify-center gap-2 mt-2">
+                                <span>Sign In to Landlord Portal</span>
+                                <span class="material-symbols-outlined text-xl">arrow_forward</span>
+                            </button>
+
+                            <p class="text-center text-xs text-gray-500 pt-2">
+                                New landlord or agent?
+                                <button type="button" onclick="LandlordAuthUI.switchTab('register')" class="text-primary font-bold hover:underline">
+                                    Register &amp; verify your ID
+                                </button>
+                            </p>
+                        </form>
+
+                        <!-- FORM 2: New Landlord / Agent Registration (Redirects to ID & Face Verification) -->
+                        <form id="landlord-register-form" class="hidden space-y-4">
+                            <div>
+                                <h2 class="text-2xl font-black">Create Partner Account</h2>
+                                <p class="text-xs text-gray-500 mt-1">
+                                    Step 1 of 2: Account details. Next, complete ID upload &amp; face verification.
+                                </p>
+                            </div>
+
+                            <!-- Role Selector -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="partner-role" value="LANDLORD" checked class="peer sr-only">
+                                    <div class="p-3.5 rounded-2xl border-2 border-gray-200 dark:border-gray-700 peer-checked:border-primary peer-checked:bg-primary/5 transition-all flex items-center gap-2.5">
+                                        <span class="material-symbols-outlined text-primary">apartment</span>
+                                        <div>
+                                            <p class="text-xs font-black">Property Landlord</p>
+                                            <p class="text-[10px] text-gray-500">Own &amp; manage units</p>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="partner-role" value="AGENT" class="peer sr-only">
+                                    <div class="p-3.5 rounded-2xl border-2 border-gray-200 dark:border-gray-700 peer-checked:border-primary peer-checked:bg-primary/5 transition-all flex items-center gap-2.5">
+                                        <span class="material-symbols-outlined text-primary">real_estate_agent</span>
+                                        <div>
+                                            <p class="text-xs font-black">Licensed Agent</p>
+                                            <p class="text-[10px] text-gray-500">Manage client listings</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Full Legal Name</label>
+                                    <input type="text" id="reg-name" required placeholder="e.g., James Mwangi"
+                                        class="w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-900 text-sm py-3 px-4 focus:border-primary focus:ring-primary">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Phone Number</label>
+                                    <input type="tel" id="reg-phone" required placeholder="0712 345 678"
+                                        class="w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-900 text-sm py-3 px-4 focus:border-primary focus:ring-primary">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Email Address</label>
+                                <input type="email" id="reg-email" required placeholder="name@example.com"
+                                    class="w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-900 text-sm py-3 px-4 focus:border-primary focus:ring-primary">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Create Password</label>
+                                <input type="password" id="reg-password" required minlength="6" placeholder="Minimum 6 characters"
+                                    class="w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-900 text-sm py-3 px-4 focus:border-primary focus:ring-primary">
+                            </div>
+
+                            <button type="submit" id="register-submit-btn"
+                                class="w-full bg-primary text-white font-black py-4 rounded-2xl shadow-lg shadow-primary/25 hover:scale-[1.01] transition-all text-base flex items-center justify-center gap-2 mt-2">
+                                <span>Create Account &amp; Verify ID</span>
+                                <span class="material-symbols-outlined text-xl">verified_user</span>
+                            </button>
+
+                            <p class="text-center text-xs text-gray-500 pt-1">
+                                Already registered?
+                                <button type="button" onclick="LandlordAuthUI.switchTab('login')" class="text-primary font-bold hover:underline">
+                                    Sign in here
+                                </button>
+                            </p>
+                        </form>
+
+                    </div>
+                </div>
+
             </div>
         </main>
     </div>
