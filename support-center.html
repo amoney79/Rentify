@@ -261,5 +261,42 @@
             </section>
             
             <!--TAB 4: REPORT ABUSE-->
+            <section id="tab-panel-report-abuse" class="support-tab-panel hidden space-y-6">
+                <div>
+                    <h3 class="text-2xl font-bold">Report Abuse</h3>
+                    <p class="text-sm text-gray-500">Report suspicious activity, scams, or policy violations.</p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-6 md:p-8 rounded-3xl border border-gray-100 dark:border-gray-800 space-y-6">
+                    <form id="report-abuse-form" class="space-y-4">
+                        <div>
+                            <label for="abuse-type" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Type of Abuse</label>
+                            <select id="abuse-type" name="abuse-type" required
+                                class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 rounded-md focus:outline-none focus:ring-primary focus:border-primary sm:text-sm">
+                                <option value="">Select a type</option>
+                                <option value="scam">Scam</option>
+                                <option value="harassment">Harassment</option>
+                                <option value="policy_violation">Policy Violation</option>
+                                <option value="FAKE_LISTING">Fake or Unavailable Property Listing</option>
+                                <option value="PAYMENT_SCAM">Suspicious Payment / Deposit Request</option>
+                                <option value="IMPERSONATION">Agent / Landlord Impersonation</option>
+                                <option value="HARASSMENT">Harassment or Abusive Chat Messages</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="abuse-description" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Description</label>
+                            <textarea id="abuse-description" name="abuse-description" rows="4" required
+                                class="mt-1 block w-full pl-3 pr-3 py-2 text-base border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 rounded-md focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
+                                placeholder="Provide details about the issue..."></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="bg-primary text-white px-4 py-2.5 rounded-xl hover:scale-105 transition-transform">
+                            Submit Report
+                        </button>
+                    </form>
+                </div>
 </body>
 </html>
