@@ -41,8 +41,13 @@
         const currentUser = user || getUserFromPayload(payload);
 
         if (payload) {
-            if (token) localStorage.setItem(TOKEN_STORAGE_KEY, token);
-            else localStorage.removeItem(TOKEN_STORAGE_KEY);
+            if (token) {
+                localStorage.setItem(TOKEN_STORAGE_KEY, token);
+                localStorage.setItem('rentify_jwt_token', token);
+            } else {
+                localStorage.removeItem(TOKEN_STORAGE_KEY);
+                localStorage.removeItem('rentify_jwt_token');
+            }
         }
 
         if (currentUser) localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
@@ -50,7 +55,7 @@
     }
 
     async function fetchCurrentUser() {
-        const token = localStorage.getItem(TOKEN_STORAGE_KEY);
+        const token = localStorage.getItem(TOKEN_STORAGE_KEY) || localStorage.getItem('rentify_jwt_token');
         const response = await fetch(`${API_BASE_URL}/me`, {
             headers: token ? { Authorization: `Bearer ${token}` } : {},
             credentials: 'include'
@@ -96,6 +101,7 @@
         signOut: () => {
             localStorage.removeItem(USER_STORAGE_KEY);
             localStorage.removeItem(TOKEN_STORAGE_KEY);
+            localStorage.removeItem('rentify_jwt_token');
         }
     };
 })();

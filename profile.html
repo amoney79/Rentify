@@ -27,6 +27,7 @@
             },
         }
     </script>
+    <script src="rentify-api.js" defer></script>
     <script src="app.js" defer></script>
 </head>
 
@@ -132,34 +133,18 @@
                                     <!-- Content Area -->
                     <div class="flex-1 space-y-8">
 
-                        <!-- 1. My Rentals & Purchased Properties Section -->
+                        <!-- 1. My Rentals & Viewing Bookings Section -->
                         <section class="space-y-4">
                             <div class="flex items-center justify-between">
                                 <h3 class="text-xl md:text-2xl font-bold flex items-center gap-2 text-gray-900 dark:text-white">
-                                    <span class="material-symbols-outlined text-primary">key</span> My Rented / Purchased Properties
+                                    <span class="material-symbols-outlined text-primary">key</span> My Viewing Bookings &amp; Rentals
                                 </h3>
-                                <span class="text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400 px-3 py-1 rounded-full">1 Active Tenancy</span>
+                                <span id="profile-bookings-count" class="text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400 px-3 py-1 rounded-full">0 Bookings</span>
                             </div>
 
-                            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                                <div class="flex items-center gap-4">
-                                    <div class="w-20 h-20 rounded-xl bg-gray-200 overflow-hidden shrink-0">
-                                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=300" class="w-full h-full object-cover" alt="Active Rental">
-                                    </div>
-                                    <div>
-                                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 bg-primary/10 text-primary rounded">Rented</span>
-                                        <h4 class="font-bold text-base md:text-lg text-gray-900 dark:text-white mt-1">Silver Towers - Unit 4B</h4>
-                                        <p class="text-xs text-gray-500 dark:text-gray-400">Kilimani, Nairobi • 2 Bedroom Apartment</p>
-                                        <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1">Next Rent Due: 5th Dec 2026 (KES 45,000)</p>
-                                    </div>
-                                </div>
-                                <div class="flex gap-2 w-full md:w-auto">
-                                    <button class="flex-1 md:flex-none px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl hover:bg-blue-700 transition-colors flex items-center justify-center gap-1">
-                                        <span class="material-symbols-outlined text-sm">receipt_long</span> Rent Receipt
-                                    </button>
-                                    <button class="flex-1 md:flex-none px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-xs font-bold rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors flex items-center justify-center gap-1">
-                                        <span class="material-symbols-outlined text-sm">support_agent</span> Landlord Contact
-                                    </button>
+                            <div id="profile-bookings-list" class="space-y-3">
+                                <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 text-sm text-gray-400">
+                                    Sign in to view your scheduled viewings and rental bookings.
                                 </div>
                             </div>
                         </section>
@@ -172,29 +157,10 @@
                                     <h4 class="font-bold text-lg flex items-center gap-2 text-gray-900 dark:text-white">
                                         <span class="material-symbols-outlined text-red-500">favorite</span> Saved Houses
                                     </h4>
-                                    <a href="#" class="text-xs text-primary font-bold hover:underline">View All (4)</a>
+                                    <a id="saved-houses-count" href="filters.html" class="text-xs text-primary font-bold hover:underline">View All (0)</a>
                                 </div>
-                                <div class="space-y-3">
-                                    <div class="flex items-center justify-between p-2 hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-xl transition-colors">
-                                        <div class="flex items-center gap-3">
-                                            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=150" class="w-12 h-12 rounded-lg object-cover" alt="House">
-                                            <div>
-                                                <h5 class="text-xs font-bold text-gray-800 dark:text-gray-200">Westlands Luxury Villa</h5>
-                                                <p class="text-[11px] text-gray-400">KES 85,000/mo</p>
-                                            </div>
-                                        </div>
-                                        <span class="material-symbols-outlined text-red-500 text-sm cursor-pointer">favorite</span>
-                                    </div>
-                                    <div class="flex items-center justify-between p-2 hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-xl transition-colors">
-                                        <div class="flex items-center gap-3">
-                                            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=150" class="w-12 h-12 rounded-lg object-cover" alt="House">
-                                            <div>
-                                                <h5 class="text-xs font-bold text-gray-800 dark:text-gray-200">Ruaka Heights Studio</h5>
-                                                <p class="text-[11px] text-gray-400">KES 20,000/mo</p>
-                                            </div>
-                                        </div>
-                                        <span class="material-symbols-outlined text-red-500 text-sm cursor-pointer">favorite</span>
-                                    </div>
+                                <div id="profile-favorites-list" class="space-y-3">
+                                    <p class="text-xs text-gray-400">No saved properties yet.</p>
                                 </div>
                             </div>
 
@@ -491,13 +457,84 @@
                 if (!hasToken && !cachedUser) return;
 
                 try {
-                    applyUserData(await window.RentifyAuth.fetchCurrentUser());
+                    const user = await window.RentifyAuth.fetchCurrentUser();
+                    applyUserData(user);
+                    await Promise.all([loadMyBookings(), loadMyFavorites()]);
                 } catch (error) {
                     if (error.status === 401 || error.status === 403) {
                         window.RentifyAuth.signOut();
                         showSignedOut();
                     }
                 }
+            }
+
+            async function loadMyBookings() {
+                const container = document.getElementById('profile-bookings-list');
+                const countBadge = document.getElementById('profile-bookings-count');
+                if (!container || !window.RentifyAPI) return;
+                try {
+                    const requests = await window.RentifyAPI.viewings.getMyRequests();
+                    countBadge.textContent = `${requests.length} ${requests.length === 1 ? 'Booking' : 'Bookings'}`;
+                    if (!requests.length) {
+                        container.innerHTML = `<div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 text-sm text-gray-400">No viewing requests yet. Browse the marketplace to book a tour!</div>`;
+                        return;
+                    }
+                    container.innerHTML = requests.map(r => {
+                        const img = window.RentifyAPI.resolveUrl(r.propertyImage) || 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=300';
+                        return `
+                            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-20 h-20 rounded-xl bg-gray-200 overflow-hidden shrink-0">
+                                        <img src="${img}" class="w-full h-full object-cover" alt="${r.propertyTitle || 'Property'}">
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 bg-primary/10 text-primary rounded">${r.status || 'REQUESTED'}</span>
+                                        <h4 class="font-bold text-base md:text-lg text-gray-900 dark:text-white mt-1">${r.propertyTitle || 'Property'}</h4>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">${r.propertyAddress || ''}</p>
+                                        <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1">Scheduled: ${r.viewingDate || ''} • ${r.viewingTime || ''}</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 w-full md:w-auto">
+                                    <a href="property-details.html?id=${r.propertyId}" class="flex-1 md:flex-none px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl hover:bg-blue-700 transition-colors flex items-center justify-center gap-1">
+                                        View Unit
+                                    </a>
+                                    <a href="chat.html?partnerId=${r.landlordId}" class="flex-1 md:flex-none px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-xs font-bold rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors flex items-center justify-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">support_agent</span> Contact
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                } catch (_) {}
+            }
+
+            async function loadMyFavorites() {
+                const container = document.getElementById('profile-favorites-list');
+                const countLink = document.getElementById('saved-houses-count');
+                if (!container || !window.RentifyAPI) return;
+                try {
+                    const favs = await window.RentifyAPI.users.getFavorites();
+                    if (countLink) countLink.textContent = `View All (${favs.length})`;
+                    if (!favs.length) {
+                        container.innerHTML = `<p class="text-xs text-gray-400">No saved houses yet.</p>`;
+                        return;
+                    }
+                    container.innerHTML = favs.map(f => {
+                        const img = window.RentifyAPI.resolveUrl(f.imageUrl) || 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=150';
+                        return `
+                            <a href="property-details.html?id=${f.id}" class="flex items-center justify-between p-2 hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-xl transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <img src="${img}" class="w-12 h-12 rounded-lg object-cover" alt="${f.title}">
+                                    <div>
+                                        <h5 class="text-xs font-bold text-gray-800 dark:text-gray-200">${f.title}</h5>
+                                        <p class="text-[11px] text-gray-400">KES ${Number(f.price || 0).toLocaleString()}/mo</p>
+                                    </div>
+                                </div>
+                                <span class="material-symbols-outlined text-red-500 text-sm">favorite</span>
+                            </a>
+                        `;
+                    }).join('');
+                } catch (_) {}
             }
 
             function signOut() {

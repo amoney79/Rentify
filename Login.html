@@ -369,7 +369,8 @@
                 else await window.RentifyAuth.signIn(credentials);
 
                 showMessage(isSignUpMode ? "Account created. Redirecting..." : "Signed in. Redirecting...", "success");
-                window.location.assign("profile.html");
+                const redirectTarget = new URLSearchParams(window.location.search).get("redirect");
+                window.location.assign(redirectTarget || "profile.html");
             } catch (error) {
                 showMessage(error.message || "Unable to connect. Please try again.", "error");
             } finally {
@@ -380,7 +381,7 @@
 
         function showMessage(text, type) {
             statusMessage.textContent = text;
-            statusMessage.className = `message ${type}`;
+            statusMessage.className = `message message-${type}`;
         }
 
         function clearMessage() {

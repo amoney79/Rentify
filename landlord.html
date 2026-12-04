@@ -27,6 +27,7 @@
             },
         }
     </script>
+    <script src="rentify-api.js" defer></script>
     <script src="app.js" defer></script>
 </head>
 
@@ -73,10 +74,10 @@
                 <a href="profile.html"
                     class="flex items-center gap-2 bg-primary/10 text-primary p-1 pr-4 rounded-full border border-primary/20">
                     <div class="size-8 rounded-full overflow-hidden">
-                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0WBI3Zsk8CoNujzvZLFNYa55VlCKsC-PgS8OykghBr2dIoDRpmDhsZZGFeCSAAljCS1SY3iYHPblE9nFHhSkLLjVlqzuw-VVNfJbQ62bjUurZFCCuDJGw4d-_awUQgCtLtOZ0eWc2x6LPe9epEt6dfhVCcOgJHrQmPUDVJ5MvXLDL1L8BNQJS3qIFgu9QOfUUZeZltgI1GzA_C5nmxpSoX8KKlrjWlw-9NT4KmbLXbYknDgsJSHziHJ6AwFGYPRj_VY6rwzJ0sM"
-                            class="w-full h-full object-cover" alt="James Mwangi">
+                        <img id="header-landlord-avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0WBI3Zsk8CoNujzvZLFNYa55VlCKsC-PgS8OykghBr2dIoDRpmDhsZZGFeCSAAljCS1SY3iYHPblE9nFHhSkLLjVlqzuw-VVNfJbQ62bjUurZFCCuDJGw4d-_awUQgCtLtOZ0eWc2x6LPe9epEt6dfhVCcOgJHrQmPUDVJ5MvXLDL1L8BNQJS3qIFgu9QOfUUZeZltgI1GzA_C5nmxpSoX8KKlrjWlw-9NT4KmbLXbYknDgsJSHziHJ6AwFGYPRj_VY6rwzJ0sM"
+                            class="w-full h-full object-cover" alt="Landlord">
                     </div>
-                    <span class="text-sm font-bold">James</span>
+                    <span id="header-landlord-name" class="text-sm font-bold">Account</span>
                 </a>
             </div>
         </header>
@@ -88,18 +89,18 @@
                     <div
                         class="bg-white dark:bg-gray-800/50 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 text-center">
                         <div class="relative size-28 mx-auto mb-5">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0WBI3Zsk8CoNujzvZLFNYa55VlCKsC-PgS8OykghBr2dIoDRpmDhsZZGFeCSAAljCS1SY3iYHPblE9nFHhSkLLjVlqzuw-VVNfJbQ62bjUurZFCCuDJGw4d-_awUQgCtLtOZ0eWc2x6LPe9epEt6dfhVCcOgJHrQmPUDVJ5MvXLDL1L8BNQJS3qIFgu9QOfUUZeZltgI1GzA_C5nmxpSoX8KKlrjWlw-9NT4KmbLXbYknDgsJSHziHJ6AwFGYPRj_VY6rwzJ0sM"
-                                class="w-full h-full object-cover rounded-full ring-4 ring-primary/20" alt="James Mwangi">
+                            <img id="sidebar-landlord-avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0WBI3Zsk8CoNujzvZLFNYa55VlCKsC-PgS8OykghBr2dIoDRpmDhsZZGFeCSAAljCS1SY3iYHPblE9nFHhSkLLjVlqzuw-VVNfJbQ62bjUurZFCCuDJGw4d-_awUQgCtLtOZ0eWc2x6LPe9epEt6dfhVCcOgJHrQmPUDVJ5MvXLDL1L8BNQJS3qIFgu9QOfUUZeZltgI1GzA_C5nmxpSoX8KKlrjWlw-9NT4KmbLXbYknDgsJSHziHJ6AwFGYPRj_VY6rwzJ0sM"
+                                class="w-full h-full object-cover rounded-full ring-4 ring-primary/20" alt="Landlord">
                             <div
                                 class="absolute bottom-1 right-1 bg-primary text-white p-1 rounded-full border-2 border-white dark:border-gray-800 flex items-center justify-center" title="Verified Landlord">
                                 <span class="material-symbols-outlined text-sm">verified</span>
                             </div>
                         </div>
-                        <h2 class="text-2xl font-bold">James Mwangi</h2>
-                        <p class="text-gray-500 font-medium text-sm">Verified Landlord &amp; Agent</p>
-                        <div class="mt-3 inline-flex items-center gap-1.5 bg-green-500/10 text-green-600 dark:text-green-400 text-xs font-bold px-3 py-1 rounded-full">
+                        <h2 id="sidebar-landlord-name" class="text-2xl font-bold">Landlord Portal</h2>
+                        <p id="sidebar-landlord-role" class="text-gray-500 font-medium text-sm">Verified Landlord &amp; Agent</p>
+                        <div id="sidebar-occupancy-pill" class="mt-3 inline-flex items-center gap-1.5 bg-green-500/10 text-green-600 dark:text-green-400 text-xs font-bold px-3 py-1 rounded-full">
                             <span class="size-2 rounded-full bg-green-500 animate-pulse"></span>
-                            85% Occupancy Rate
+                            Active Partner
                         </div>
 
                         <div class="mt-7 pt-7 border-t border-gray-100 dark:border-gray-800 flex flex-col gap-3">
@@ -122,47 +123,8 @@
                             <h3 class="font-bold text-lg">Tenant Messages</h3>
                             <a href="chat.html" class="text-xs font-bold text-primary hover:underline">View All</a>
                         </div>
-                        <div class="space-y-3">
-                            <a href="chat.html" class="flex items-center gap-3 p-3 rounded-2xl bg-primary/5 border border-primary/10 hover:bg-primary/10 transition-colors">
-                                <div class="size-11 rounded-full bg-primary/20 text-primary font-bold flex items-center justify-center shrink-0">
-                                    AM
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center justify-between">
-                                        <p class="font-bold text-sm truncate">Amina Mohamed</p>
-                                        <span class="text-[11px] text-primary font-bold">2m ago</span>
-                                    </div>
-                                    <p class="text-xs text-gray-500 truncate mt-0.5">Is parking included for Unit 4B?</p>
-                                </div>
-                                <span class="size-2.5 rounded-full bg-primary shrink-0"></span>
-                            </a>
-
-                            <a href="chat.html" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-                                <div class="size-11 rounded-full bg-amber-500/20 text-amber-600 font-bold flex items-center justify-center shrink-0">
-                                    DK
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center justify-between">
-                                        <p class="font-bold text-sm truncate">David Kamau</p>
-                                        <span class="text-[11px] text-gray-400">1h ago</span>
-                                    </div>
-                                    <p class="text-xs text-gray-500 truncate mt-0.5">Can we reschedule to 4:00 PM?</p>
-                                </div>
-                                <span class="size-2.5 rounded-full bg-primary shrink-0"></span>
-                            </a>
-
-                            <a href="chat.html" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-                                <div class="size-11 rounded-full bg-emerald-500/20 text-emerald-600 font-bold flex items-center justify-center shrink-0">
-                                    SW
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center justify-between">
-                                        <p class="font-bold text-sm truncate">Sarah Wanjiku</p>
-                                        <span class="text-[11px] text-gray-400">Yesterday</span>
-                                    </div>
-                                    <p class="text-xs text-gray-500 truncate mt-0.5">Thanks for the tour of Palm Villas!</p>
-                                </div>
-                            </a>
+                        <div id="landlord-chats-list" class="space-y-3">
+                            <p class="text-xs text-gray-400">Loading messages...</p>
                         </div>
                     </div>
                 </aside>
@@ -603,131 +565,282 @@
             submitBtn.classList.add('bg-amber-500', 'shadow-amber-500/20');
         }
 
-        function publishUnit(event) {
+        async function publishUnit(event) {
             event.preventDefault();
-            const title = document.getElementById('unit-title').value;
-            const location = document.getElementById('unit-location').value;
+            const submitBtn = document.getElementById('publish-submit-btn');
+            const title = document.getElementById('unit-title').value.trim();
+            const location = document.getElementById('unit-location').value.trim();
             const price = parseInt(document.getElementById('unit-price').value, 10) || 0;
-            const beds = document.getElementById('unit-beds').value;
-            const baths = document.getElementById('unit-baths').value;
+            const bedsLabel = document.getElementById('unit-beds').value;
+            const bathsLabel = document.getElementById('unit-baths').value;
             const photoInput = document.getElementById('unit-photo');
             const isPriority = document.getElementById('enable-priority').checked;
             const days = Math.max(1, parseInt(document.getElementById('priority-days').value, 10) || 1);
 
-            let imageUrl = 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80';
-            if (photoInput.files && photoInput.files[0]) {
-                imageUrl = URL.createObjectURL(photoInput.files[0]);
+            const bedrooms = bedsLabel.toLowerCase().includes('studio') ? 1 : (parseInt(bedsLabel, 10) || 1);
+            const bathrooms = parseInt(bathsLabel, 10) || 1;
+            const locParts = location.split(',').map(s => s.trim()).filter(Boolean);
+            const sublocation = locParts[0] || location;
+            const county = locParts[1] || locParts[0] || 'Nairobi';
+
+            submitBtn.disabled = true;
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Publishing...';
+
+            try {
+                let imageUrl = 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80';
+                if (photoInput.files && photoInput.files[0]) {
+                    const uploaded = await window.RentifyAPI.properties.uploadImage(photoInput.files[0]);
+                    if (uploaded && uploaded.url) imageUrl = uploaded.url;
+                }
+
+                const created = await window.RentifyAPI.properties.create({
+                    title,
+                    description: `${bedsLabel}, ${bathsLabel} rental unit located at ${location}.`,
+                    propertyType: bedsLabel.toLowerCase().includes('studio') ? 'Studio' : 'Apartment',
+                    county,
+                    sublocation,
+                    address: location,
+                    price,
+                    bedrooms,
+                    bathrooms,
+                    imageUrl,
+                    amenities: ['WiFi', 'Parking'],
+                    availability: 'AVAILABLE',
+                    featuredDays: isPriority ? days : 0
+                });
+
+                if (isPriority) {
+                    const phone = document.getElementById('payment-phone')?.value.trim();
+                    if (phone) {
+                        await window.RentifyAPI.payments.initiateMpesa({
+                            amount: days * RATE_PER_DAY,
+                            phoneNumber: phone,
+                            propertyName: title
+                        }).catch(() => null);
+                    }
+                }
+
+                document.getElementById('new-unit-form').reset();
+                document.getElementById('priority-days').value = 3;
+                document.getElementById('file-label').textContent = 'Click to upload interior photo (JPG, PNG)';
+                togglePriorityCalculator();
+                closeUploadModal();
+                await loadLandlordDashboard();
+            } catch (err) {
+                alert(err.message || 'Could not publish unit.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        }
+
+        async function handleViewingAction(button, status, viewingId) {
+            button.disabled = true;
+            try {
+                await window.RentifyAPI.viewings.respond(viewingId, status.toUpperCase());
+                await loadLandlordDashboard();
+            } catch (err) {
+                alert(err.message || 'Could not update viewing request.');
+                button.disabled = false;
+            }
+        }
+
+        async function toggleUnitStatus(button, propertyId) {
+            button.disabled = true;
+            try {
+                await window.RentifyAPI.properties.toggleAvailability(propertyId);
+                await loadLandlordDashboard();
+            } catch (err) {
+                alert(err.message || 'Could not update unit availability.');
+                button.disabled = false;
+            }
+        }
+
+        function renderViewingRequests(requests) {
+            const listEl = document.getElementById('viewing-requests-list');
+            const pendingCount = requests.filter(r => String(r.status || '').toUpperCase() === 'REQUESTED').length;
+            document.getElementById('stat-pending-viewings').textContent = String(pendingCount);
+            document.getElementById('nav-viewing-badge').textContent = String(pendingCount);
+
+            if (!requests || requests.length === 0) {
+                listEl.innerHTML = `<div class="p-8 text-center text-sm text-gray-400">No viewing requests yet.</div>`;
+                return;
             }
 
-            const borderClass = isPriority
-                ? 'border-2 border-amber-400/60 dark:border-amber-500/40 shadow-sm'
-                : 'border border-gray-100 dark:border-gray-800';
-
-            const priorityBadge = isPriority
-                ? `<span class="bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow flex items-center gap-1">
-                       <span class="material-symbols-outlined text-sm">bolt</span>
-                       Homepage Priority (${days}d)
-                   </span>`
-                : '';
-
-            const grid = document.getElementById('units-grid');
-            const cardHTML = `
-                <div class="bg-white dark:bg-gray-800 rounded-3xl ${borderClass} overflow-hidden flex flex-col">
-                    <div class="relative h-48 bg-gray-200 dark:bg-gray-700">
-                        <img src="${imageUrl}" alt="${title}" class="w-full h-full object-cover">
-                        <div class="badge-container absolute top-4 left-4 flex flex-wrap gap-1.5">
-                            <span class="unit-badge bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
-                                Available Now
-                            </span>
-                            ${priorityBadge}
+            listEl.innerHTML = requests.map(r => {
+                const status = String(r.status || 'REQUESTED').toUpperCase();
+                const isPending = status === 'REQUESTED';
+                const badgeClass = status === 'ACCEPTED'
+                    ? 'bg-green-500/10 text-green-600'
+                    : status === 'DECLINED'
+                        ? 'bg-red-500/10 text-red-600'
+                        : 'bg-amber-500/10 text-amber-600';
+                return `
+                    <div class="p-6 hover:bg-gray-50/80 dark:hover:bg-gray-700/30 transition-colors flex flex-col sm:flex-row sm:items-center gap-5">
+                        <div class="size-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-3xl">calendar_month</span>
                         </div>
-                        <span class="absolute bottom-4 right-4 bg-black/70 backdrop-blur-md text-white text-sm font-bold px-3 py-1 rounded-xl">
-                            KES ${price.toLocaleString()} / mo
-                        </span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h4 class="font-bold text-lg">${title}</h4>
-                            <p class="text-sm text-gray-500 flex items-center gap-1 mt-1">
-                                <span class="material-symbols-outlined text-base">location_on</span>
-                                ${location}
-                            </p>
-                            <div class="flex items-center gap-4 text-xs font-semibold text-gray-500 mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
-                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bed</span> ${beds}</span>
-                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bathtub</span> ${baths}</span>
-                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">visibility</span> 1 View</span>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <p class="font-bold text-lg">${r.tenantName || 'Prospective Tenant'}</p>
+                                <span class="viewing-status text-xs font-bold ${badgeClass} px-2.5 py-0.5 rounded-full">${status}</span>
                             </div>
+                            <p class="text-gray-500 text-sm mt-1">
+                                Tour for <b class="text-gray-800 dark:text-gray-200">${r.propertyTitle || 'Property'}</b> • ${r.viewingDate || ''} ${r.viewingTime || ''}
+                            </p>
                         </div>
-                        <div class="flex items-center gap-2 mt-5">
-                            <button onclick="toggleUnitStatus(this)"
-                                class="flex-1 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-xs font-bold py-2.5 rounded-xl transition-colors">
-                                Mark Occupied
-                            </button>
-                            <a href="chat.html"
-                                class="px-3 py-2.5 rounded-xl bg-primary/10 text-primary text-xs font-bold hover:bg-primary hover:text-white transition-colors">
-                                0 Chats
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${isPending ? `
+                                <button onclick="handleViewingAction(this, 'ACCEPTED', ${r.id})"
+                                    class="action-btn bg-primary text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:scale-105 transition-all">
+                                    Accept
+                                </button>
+                                <button onclick="handleViewingAction(this, 'DECLINED', ${r.id})"
+                                    class="action-btn bg-gray-100 dark:bg-gray-700 text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+                                    Decline
+                                </button>
+                            ` : ''}
+                            <a href="chat.html?partnerId=${encodeURIComponent(r.tenantId || '')}" title="Message Tenant"
+                                class="p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-500 hover:text-primary hover:border-primary transition-colors">
+                                <span class="material-symbols-outlined text-xl block">chat</span>
                             </a>
                         </div>
                     </div>
-                </div>
-            `;
-
-            grid.insertAdjacentHTML('afterbegin', cardHTML);
-
-            const totalEl = document.getElementById('stat-total-units');
-            totalEl.textContent = parseInt(totalEl.textContent, 10) + 1;
-
-            if (isPriority) {
-                const boostedEl = document.getElementById('stat-boosted-units');
-                boostedEl.textContent = parseInt(boostedEl.textContent, 10) + 1;
-            }
-
-            document.getElementById('new-unit-form').reset();
-            document.getElementById('priority-days').value = 3;
-            document.getElementById('file-label').textContent = 'Click to upload interior photo (JPG, PNG)';
-            togglePriorityCalculator();
-            closeUploadModal();
+                `;
+            }).join('');
         }
 
-        function handleViewingAction(button, status) {
-            const row = button.closest('.flex-col');
-            const badge = row.querySelector('.viewing-status');
-            const buttons = row.querySelectorAll('.action-btn');
+        function renderUnits(units) {
+            const grid = document.getElementById('units-grid');
+            const totalUnits = units.length;
+            const vacantUnits = units.filter(u => String(u.availability || 'AVAILABLE').toUpperCase() === 'AVAILABLE').length;
+            const boostedUnits = units.filter(u => Boolean(u.isFeatured)).length;
 
-            buttons.forEach(btn => btn.remove());
+            document.getElementById('stat-total-units').textContent = String(totalUnits);
+            document.getElementById('stat-vacant-units').textContent = `(${vacantUnits} Vacant)`;
+            document.getElementById('stat-boosted-units').textContent = String(boostedUnits);
 
-            if (status === 'accepted') {
-                badge.textContent = 'Confirmed';
-                badge.className = 'viewing-status text-xs font-bold bg-green-500/10 text-green-600 px-2.5 py-0.5 rounded-full';
-            } else {
-                badge.textContent = 'Declined';
-                badge.className = 'viewing-status text-xs font-bold bg-red-500/10 text-red-600 px-2.5 py-0.5 rounded-full';
+            if (!units || units.length === 0) {
+                grid.innerHTML = `<div class="col-span-full p-8 text-center text-sm text-gray-400 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700">No units listed yet. Click "Add New Unit" to publish your first property.</div>`;
+                return;
             }
 
-            const pendingEl = document.getElementById('stat-pending-viewings');
-            const navBadge = document.getElementById('nav-viewing-badge');
-            const nextCount = Math.max(0, parseInt(pendingEl.textContent, 10) - 1);
-            pendingEl.textContent = nextCount;
-            navBadge.textContent = nextCount;
+            grid.innerHTML = units.map(u => {
+                const isAvailable = String(u.availability || 'AVAILABLE').toUpperCase() === 'AVAILABLE';
+                const img = window.RentifyAPI.resolveUrl(u.imageUrl) || 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80';
+                const locationText = u.location || [u.sublocation, u.county].filter(Boolean).join(', ') || 'Kenya';
+                const borderClass = u.isFeatured
+                    ? 'border-2 border-amber-400/60 dark:border-amber-500/40 shadow-sm'
+                    : 'border border-gray-100 dark:border-gray-800';
+                return `
+                    <div class="bg-white dark:bg-gray-800 rounded-3xl ${borderClass} overflow-hidden flex flex-col">
+                        <div class="relative h-48 bg-gray-200 dark:bg-gray-700">
+                            <img src="${img}" alt="${u.title}" class="w-full h-full object-cover">
+                            <div class="badge-container absolute top-4 left-4 flex flex-wrap gap-1.5">
+                                <span class="unit-badge ${isAvailable ? 'bg-green-500' : 'bg-gray-700'} text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                    ${isAvailable ? 'Available Now' : 'Occupied'}
+                                </span>
+                                ${u.isFeatured ? `<span class="bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow flex items-center gap-1"><span class="material-symbols-outlined text-sm">bolt</span>Homepage Priority</span>` : ''}
+                            </div>
+                            <span class="absolute bottom-4 right-4 bg-black/70 backdrop-blur-md text-white text-sm font-bold px-3 py-1 rounded-xl">
+                                KES ${Number(u.price || 0).toLocaleString()} / mo
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-bold text-lg">${u.title}</h4>
+                                <p class="text-sm text-gray-500 flex items-center gap-1 mt-1">
+                                    <span class="material-symbols-outlined text-base">location_on</span>
+                                    ${locationText}
+                                </p>
+                                <div class="flex items-center gap-4 text-xs font-semibold text-gray-500 mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
+                                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bed</span> ${u.bedrooms ?? 1} Beds</span>
+                                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bathtub</span> ${u.bathrooms ?? 1} Baths</span>
+                                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">visibility</span> ${u.viewsCount ?? 0} Views</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 mt-5">
+                                <button onclick="toggleUnitStatus(this, ${u.id})"
+                                    class="flex-1 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-xs font-bold py-2.5 rounded-xl transition-colors">
+                                    ${isAvailable ? 'Mark Occupied' : 'Mark Available'}
+                                </button>
+                                <a href="property-details.html?id=${u.id}"
+                                    class="px-3 py-2.5 rounded-xl bg-primary/10 text-primary text-xs font-bold hover:bg-primary hover:text-white transition-colors">
+                                    View Unit
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
-        function toggleUnitStatus(button) {
-            const card = button.closest('.rounded-3xl');
-            const badge = card.querySelector('.unit-badge');
-            const isAvailable = badge.textContent.trim() === 'Available Now';
+        function renderChatsWidget(convs) {
+            const container = document.getElementById('landlord-chats-list');
+            if (!container) return;
+            if (!convs || convs.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-400">No tenant messages yet.</p>`;
+                return;
+            }
+            container.innerHTML = convs.slice(0, 4).map(c => {
+                const initials = (c.partnerName || 'U').split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase();
+                return `
+                    <a href="chat.html?partnerId=${encodeURIComponent(c.partnerId)}" class="flex items-center gap-3 p-3 rounded-2xl ${c.unreadCount > 0 ? 'bg-primary/5 border border-primary/10' : ''} hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                        <div class="size-11 rounded-full bg-primary/20 text-primary font-bold flex items-center justify-center shrink-0">${initials}</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between">
+                                <p class="font-bold text-sm truncate">${c.partnerName || 'Tenant'}</p>
+                            </div>
+                            <p class="text-xs text-gray-500 truncate mt-0.5">${c.lastMessage || ''}</p>
+                        </div>
+                        ${c.unreadCount > 0 ? '<span class="size-2.5 rounded-full bg-primary shrink-0"></span>' : ''}
+                    </a>
+                `;
+            }).join('');
+        }
 
-            if (isAvailable) {
-                badge.textContent = 'Occupied';
-                badge.classList.remove('bg-green-500');
-                badge.classList.add('bg-gray-700');
-                button.textContent = 'Mark Available';
-            } else {
-                badge.textContent = 'Available Now';
-                badge.classList.remove('bg-gray-700');
-                badge.classList.add('bg-green-500');
-                button.textContent = 'Mark Occupied';
+        async function loadLandlordDashboard() {
+            if (!window.RentifyAPI?.auth.getToken()) {
+                window.location.assign('onboarding.html');
+                return;
+            }
+
+            try {
+                const user = await window.RentifyAPI.auth.me();
+                const role = String(user.role || '').toUpperCase();
+                if (!role.includes('LANDLORD') && !role.includes('AGENT') && !role.includes('ADMIN')) {
+                    window.location.assign('onboarding.html');
+                    return;
+                }
+
+                const avatar = window.RentifyAPI.resolveUrl(user.avatarUrl)
+                    || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.fullName || 'L')}&background=135bec&color=fff`;
+                document.getElementById('header-landlord-name').textContent = (user.fullName || 'Account').split(/\s+/)[0];
+                document.getElementById('header-landlord-avatar').src = avatar;
+                document.getElementById('sidebar-landlord-avatar').src = avatar;
+                document.getElementById('sidebar-landlord-name').textContent = user.fullName || user.email;
+                document.getElementById('sidebar-landlord-role').textContent =
+                    (user.identityStatus === 'VERIFIED_IDENTITY' ? 'Verified ' : '') + role.replace('ROLE_', '');
+
+                const [units, viewings, convs] = await Promise.all([
+                    window.RentifyAPI.properties.getMine(),
+                    window.RentifyAPI.viewings.getMyRequests('landlord'),
+                    window.RentifyAPI.chat.getConversations().catch(() => [])
+                ]);
+
+                renderUnits(units);
+                renderViewingRequests(viewings);
+                renderChatsWidget(convs);
+            } catch (err) {
+                console.error('Failed to load landlord dashboard:', err);
+                if (err.status === 401 || err.status === 403) {
+                    window.location.assign('onboarding.html');
+                }
             }
         }
+
+        document.addEventListener('DOMContentLoaded', loadLandlordDashboard);
     </script>
 </body>
 

@@ -27,6 +27,7 @@
             },
         }
     </script>
+    <script src="rentify-api.js" defer></script>
     <script src="app.js" defer></script>
 </head>
 
@@ -220,71 +221,9 @@
                     <p class="text-sm text-gray-500">Issue the official blue Rentify trust badge after identity &amp; selfie match.</p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <!-- Badge Request 1 -->
-                    <div class="badge-card bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="flex items-center gap-4">
-                            <div class="relative shrink-0">
-                                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=200&q=80"
-                                    alt="Amina Mohamed" class="size-14 rounded-full object-cover">
-                                <span class="absolute -bottom-1 -right-1 bg-primary text-white p-0.5 rounded-full flex items-center justify-center">
-                                    <span class="material-symbols-outlined text-xs">verified</span>
-                                </span>
-                            </div>
-                            <div>
-                                <p class="font-bold text-base">Amina Mohamed</p>
-                                <p class="text-xs text-gray-500">Tenant • National ID + Selfie Match (99.4%)</p>
-                                <button type="button" onclick="openDocPreview('Amina Mohamed', 'KYC Identity Verification', 'Government ID: 34910288 • Live Selfie Match Score: 99.4%')"
-                                    class="text-xs font-bold text-primary hover:underline mt-1 inline-block">
-                                    View KYC Check
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="badge-actions flex items-center gap-2 shrink-0">
-                            <button type="button" onclick="handleBadgeDecision(this, true, 'Amina Mohamed')"
-                                class="bg-primary text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:scale-105 transition-all flex items-center gap-1">
-                                <span class="material-symbols-outlined text-base">verified</span>
-                                Issue Badge
-                            </button>
-                            <button type="button" onclick="handleBadgeDecision(this, false, 'Amina Mohamed')"
-                                class="bg-gray-100 dark:bg-gray-700 text-xs font-bold px-3.5 py-2.5 rounded-xl hover:bg-red-500/10 hover:text-red-600 transition-colors">
-                                Reject
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Badge Request 2 -->
-                    <div class="badge-card bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="flex items-center gap-4">
-                            <div class="relative shrink-0">
-                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
-                                    alt="Brian Kiprop" class="size-14 rounded-full object-cover">
-                                <span class="absolute -bottom-1 -right-1 bg-primary text-white p-0.5 rounded-full flex items-center justify-center">
-                                    <span class="material-symbols-outlined text-xs">verified</span>
-                                </span>
-                            </div>
-                            <div>
-                                <p class="font-bold text-base">Brian Kiprop</p>
-                                <p class="text-xs text-gray-500">Landlord • Passport + Phone Match (98.9%)</p>
-                                <button type="button" onclick="openDocPreview('Brian Kiprop', 'KYC Identity Verification', 'Passport No: AK892310 • Live Selfie Match Score: 98.9%')"
-                                    class="text-xs font-bold text-primary hover:underline mt-1 inline-block">
-                                    View KYC Check
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="badge-actions flex items-center gap-2 shrink-0">
-                            <button type="button" onclick="handleBadgeDecision(this, true, 'Brian Kiprop')"
-                                class="bg-primary text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:scale-105 transition-all flex items-center gap-1">
-                                <span class="material-symbols-outlined text-base">verified</span>
-                                Issue Badge
-                            </button>
-                            <button type="button" onclick="handleBadgeDecision(this, false, 'Brian Kiprop')"
-                                class="bg-gray-100 dark:bg-gray-700 text-xs font-bold px-3.5 py-2.5 rounded-xl hover:bg-red-500/10 hover:text-red-600 transition-colors">
-                                Reject
-                            </button>
-                        </div>
+                <div id="badge-requests-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="col-span-full p-6 text-center text-sm text-gray-400 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-800">
+                        Loading identity badge requests...
                     </div>
                 </div>
             </section>
@@ -391,44 +330,7 @@
     </div>
 
     <script>
-        const managedUsers = [
-            {
-                id: "u1",
-                name: "James Mwangi",
-                email: "james.mwangi@rentify.co.ke",
-                role: "LANDLORD",
-                verified: true,
-                active: true,
-                avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuAU0WBI3Zsk8CoNujzvZLFNYa55VlCKsC-PgS8OykghBr2dIoDRpmDhsZZGFeCSAAljCS1SY3iYHPblE9nFHhSkLLjVlqzuw-VVNfJbQ62bjUurZFCCuDJGw4d-_awUQgCtLtOZ0eWc2x6LPe9epEt6dfhVCcOgJHrQmPUDVJ5MvXLDL1L8BNQJS3qIFgu9QOfUUZeZltgI1GzA_C5nmxpSoX8KKlrjWlw-9NT4KmbLXbYknDgsJSHziHJ6AwFGYPRj_VY6rwzJ0sM"
-            },
-            {
-                id: "u2",
-                name: "Sarah Johnson",
-                email: "sarah.j@coastalestates.co.ke",
-                role: "AGENT",
-                verified: true,
-                active: true,
-                avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuDuEATf7dZYNF-h_g3rZE-xxG7ykTdRZFUG6PiEwuhbQeRUfwPQkHmvj8Ltl3hcUF-iTKvo02OOnqk6ipPT7UPSrQmSTpiUBfbt4VlVxBJJoBslFpPaeVjHb83PU-pzyJMnu4a1vO671EaEGBXgPgwc5xl2NqqBVZAdQUynXGt5bSymKFwz-iCx-YuCm45pKTfJ9ihGVcthBX__cFtvHQ8Rgx-xySw4UzDB0lFyx7MiDYdF9TueVB2yTOPY2p-fzDE1-_6xS3A6HR8"
-            },
-            {
-                id: "u3",
-                name: "David Kamau",
-                email: "dkamau94@gmail.com",
-                role: "TENANT",
-                verified: false,
-                active: true,
-                avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
-            },
-            {
-                id: "u4",
-                name: "Kevin Otieno",
-                email: "kotieno.rentals@yahoo.com",
-                role: "AGENT",
-                verified: false,
-                active: false,
-                avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
-            }
-        ];
+        let managedUsers = [];
 
         function showToast(message) {
             const toast = document.getElementById("admin-toast");
@@ -438,121 +340,251 @@
             window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
         }
 
-        function openDocPreview(userName, title, details) {
-            document.getElementById("doc-modal-user").textContent = `Applicant: ${userName}`;
-            document.getElementById("doc-modal-title").textContent = title;
-            document.getElementById("doc-modal-details").textContent = details;
-            const modal = document.getElementById("doc-modal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
         function closeDocPreview() {
             const modal = document.getElementById("doc-modal");
             modal.classList.add("hidden");
             modal.classList.remove("flex");
         }
 
-        // Approve or Decline Landlord/Agent Role
-        function handleRoleDecision(button, decision, userName, role) {
-            const card = button.closest(".approval-card");
-            const actionsBox = card.querySelector(".card-actions");
+        async function openOwnershipDossier(verificationId) {
+            document.getElementById("doc-modal-title").textContent = "Loading Dossier...";
+            document.getElementById("doc-modal-user").textContent = "";
+            document.getElementById("doc-modal-details").innerHTML = "Fetching verification documents...";
+            const modal = document.getElementById("doc-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
 
-            if (decision === "approved") {
-                actionsBox.innerHTML = `
-                    <div class="w-full py-2.5 px-4 rounded-2xl bg-green-500/10 text-green-600 text-xs font-bold flex items-center justify-center gap-1.5">
-                        <span class="material-symbols-outlined text-base">check_circle</span>
-                        Approved as ${role}
+            try {
+                const d = await window.RentifyAPI.admin.getVerificationDossier(verificationId);
+                document.getElementById("doc-modal-title").textContent = d.propertyTitle || "Ownership Dossier";
+                document.getElementById("doc-modal-user").textContent = `Applicant: ${d.applicantName || ""} (${d.applicantEmail || ""})`;
+                const links = [
+                    d.idFrontSasUrl ? `<a target="_blank" class="text-primary underline" href="${window.RentifyAPI.resolveUrl(d.idFrontSasUrl)}">ID Front</a>` : null,
+                    d.idBackSasUrl ? `<a target="_blank" class="text-primary underline" href="${window.RentifyAPI.resolveUrl(d.idBackSasUrl)}">ID Back</a>` : null,
+                    d.selfieSasUrl ? `<a target="_blank" class="text-primary underline" href="${window.RentifyAPI.resolveUrl(d.selfieSasUrl)}">Selfie</a>` : null,
+                    d.corporateRecordSasUrl ? `<a target="_blank" class="text-primary underline" href="${window.RentifyAPI.resolveUrl(d.corporateRecordSasUrl)}">Corporate / Title Doc</a>` : null,
+                    d.authorizationLetterSasUrl ? `<a target="_blank" class="text-primary underline" href="${window.RentifyAPI.resolveUrl(d.authorizationLetterSasUrl)}">Authorization Letter</a>` : null
+                ].filter(Boolean);
+
+                document.getElementById("doc-modal-details").innerHTML = `
+                    <div class="space-y-1.5 text-xs">
+                        <p><strong>Owner on Title:</strong> ${d.extractedOwnerName || "N/A"}</p>
+                        <p><strong>Title / Plot:</strong> ${d.extractedTitleNumber || d.extractedPlotNumber || "N/A"}</p>
+                        <p><strong>Name Match Score:</strong> ${d.nameMatchScore != null ? Math.round(d.nameMatchScore * 100) + "%" : "N/A"}</p>
+                        <p><strong>Face Match Score:</strong> ${d.faceMatchScore != null ? Math.round(d.faceMatchScore * 100) + "%" : "N/A"}</p>
+                        ${links.length ? `<div class="pt-2 flex flex-wrap gap-3">${links.join("")}</div>` : ""}
+                        <div class="pt-2">
+                            <a href="review.html?id=${encodeURIComponent(verificationId)}" class="inline-flex items-center gap-1 text-primary font-bold underline">
+                                Open Full Audit Page →
+                            </a>
+                        </div>
                     </div>
                 `;
-                managedUsers.unshift({
-                    id: "u_" + Date.now(),
-                    name: userName,
-                    email: userName.toLowerCase().replace(/\s+/g, ".") + "@rentify.co.ke",
-                    role: role.toUpperCase(),
-                    verified: true,
-                    active: true,
-                    avatar: card.querySelector("img").src
-                });
-                renderUsersTable();
-                showToast(`${userName} approved as ${role}`);
-            } else {
-                actionsBox.innerHTML = `
-                    <div class="w-full py-2.5 px-4 rounded-2xl bg-red-500/10 text-red-600 text-xs font-bold flex items-center justify-center gap-1.5">
-                        <span class="material-symbols-outlined text-base">cancel</span>
-                        Application Declined
-                    </div>
-                `;
-                showToast(`Declined ${userName}'s application`);
+            } catch (err) {
+                document.getElementById("doc-modal-details").textContent = err.message || "Could not load dossier.";
             }
-
-            const countEl = document.getElementById("stat-role-pending");
-            const navEl = document.getElementById("nav-role-count");
-            const next = Math.max(0, parseInt(countEl.textContent, 10) - 1);
-            countEl.textContent = next;
-            navEl.textContent = next;
         }
 
-        // Issue or Reject Verified Badge
-        function handleBadgeDecision(button, approved, userName) {
-            const card = button.closest(".badge-card");
-            const actionsBox = card.querySelector(".badge-actions");
+        function openIdentityPreview(item) {
+            document.getElementById("doc-modal-title").textContent = "KYC Identity Verification";
+            document.getElementById("doc-modal-user").textContent = `Applicant: ${item.fullName || item.email}`;
+            const links = [
+                item.idFrontSasUrl ? `<a target="_blank" class="text-primary underline" href="${window.RentifyAPI.resolveUrl(item.idFrontSasUrl)}">ID Front</a>` : null,
+                item.idBackSasUrl ? `<a target="_blank" class="text-primary underline" href="${window.RentifyAPI.resolveUrl(item.idBackSasUrl)}">ID Back</a>` : null,
+                item.selfieSasUrl ? `<a target="_blank" class="text-primary underline" href="${window.RentifyAPI.resolveUrl(item.selfieSasUrl)}">Live Selfie</a>` : null
+            ].filter(Boolean);
+            document.getElementById("doc-modal-details").innerHTML = `
+                <div class="space-y-1.5 text-xs">
+                    <p><strong>ID Number:</strong> ${item.idNumber || "N/A"}</p>
+                    <p><strong>Face Match:</strong> ${item.faceMatchScore != null ? Math.round(item.faceMatchScore * 1000) / 10 + "%" : "N/A"}</p>
+                    <p><strong>Status:</strong> ${item.status}</p>
+                    ${links.length ? `<div class="pt-2 flex flex-wrap gap-3">${links.join("")}</div>` : ""}
+                </div>
+            `;
+            const modal = document.getElementById("doc-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
 
-            if (approved) {
-                actionsBox.innerHTML = `
-                    <span class="bg-primary/10 text-primary text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1">
-                        <span class="material-symbols-outlined text-base">verified</span>
-                        Badge Issued
-                    </span>
-                `;
-                const verifiedEl = document.getElementById("stat-verified-total");
-                verifiedEl.textContent = (parseInt(verifiedEl.textContent.replace(/,/g, ""), 10) + 1).toLocaleString();
-                showToast(`Verified badge issued to ${userName}`);
-            } else {
-                actionsBox.innerHTML = `
-                    <span class="bg-red-500/10 text-red-600 text-xs font-bold px-3.5 py-2 rounded-xl">
-                        Rejected
-                    </span>
-                `;
-                showToast(`Badge request rejected for ${userName}`);
+        async function handleRoleDecision(button, decision, verificationId, userName, role) {
+            button.disabled = true;
+            try {
+                const action = decision === "approved" ? "APPROVE" : "REJECT";
+                await window.RentifyAPI.admin.actOnVerification(verificationId, action);
+                showToast(`${userName} ${action === "APPROVE" ? "approved as " + role : "declined"}`);
+                await loadAdminConsole();
+            } catch (err) {
+                alert(err.message || "Could not submit verification decision.");
+                button.disabled = false;
             }
-
-            const countEl = document.getElementById("stat-badge-pending");
-            const navEl = document.getElementById("nav-badge-count");
-            const next = Math.max(0, parseInt(countEl.textContent, 10) - 1);
-            countEl.textContent = next;
-            navEl.textContent = next;
         }
 
-        // Toggle User Access (Give / Revoke)
-        function toggleUserAccess(userId) {
-            const user = managedUsers.find(u => u.id === userId);
-            if (!user) return;
-            user.active = !user.active;
-            renderUsersTable();
-            showToast(user.active ? `Access restored for ${user.name}` : `Access revoked for ${user.name}`);
+        async function handleBadgeDecision(button, approved, profileId, userName) {
+            button.disabled = true;
+            try {
+                const action = approved ? "APPROVE" : "REJECT";
+                await window.RentifyAPI.admin.actOnIdentityVerification(profileId, action);
+                showToast(approved ? `Verified badge issued to ${userName}` : `Badge request rejected for ${userName}`);
+                await loadAdminConsole();
+            } catch (err) {
+                alert(err.message || "Could not process identity badge decision.");
+                button.disabled = false;
+            }
         }
 
-        // Toggle Verified Badge on Existing User
-        function toggleUserBadge(userId) {
-            const user = managedUsers.find(u => u.id === userId);
-            if (!user) return;
-            user.verified = !user.verified;
-            renderUsersTable();
-            showToast(user.verified ? `Verified badge granted to ${user.name}` : `Verified badge removed from ${user.name}`);
+        async function toggleUserAccess(userId, nextActive) {
+            try {
+                const updated = await window.RentifyAPI.admin.updateUser(userId, { active: nextActive });
+                showToast(updated.active ? `Access restored for ${updated.fullName}` : `Access revoked for ${updated.fullName}`);
+                await loadUsersTable();
+                await loadAdminMetrics();
+            } catch (err) {
+                alert(err.message || "Could not update user access.");
+            }
         }
 
-        // Change User Role
-        function changeUserRole(userId, newRole) {
-            const user = managedUsers.find(u => u.id === userId);
-            if (!user) return;
-            user.role = newRole;
-            renderUsersTable();
-            showToast(`${user.name} role updated to ${newRole}`);
+        async function toggleUserBadge(userId) {
+            try {
+                const updated = await window.RentifyAPI.admin.toggleUserBadge(userId);
+                showToast(updated.verified ? `Verified badge granted to ${updated.fullName}` : `Verified badge removed from ${updated.fullName}`);
+                await loadUsersTable();
+            } catch (err) {
+                alert(err.message || "Could not update verified badge.");
+            }
+        }
+
+        async function changeUserRole(userId, newRole) {
+            try {
+                const updated = await window.RentifyAPI.admin.updateUser(userId, { role: newRole });
+                showToast(`${updated.fullName} role updated to ${updated.role}`);
+                await loadUsersTable();
+            } catch (err) {
+                alert(err.message || "Could not update user role.");
+            }
         }
 
         function filterUsers() {
             renderUsersTable();
+        }
+
+        function renderRoleRequests(items) {
+            const grid = document.getElementById("role-requests-grid");
+            const pendingItems = (items || []).filter(i => !["VERIFIED_OWNERSHIP", "REJECTED"].includes(String(i.status || "").toUpperCase()));
+            document.getElementById("stat-role-pending").textContent = String(pendingItems.length);
+            document.getElementById("nav-role-count").textContent = String(pendingItems.length);
+
+            if (!items || items.length === 0) {
+                grid.innerHTML = `<div class="col-span-full p-6 text-center text-sm text-gray-400 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-800">No ownership/partner applications in queue.</div>`;
+                return;
+            }
+
+            grid.innerHTML = items.map(item => {
+                const avatar = window.RentifyAPI.resolveUrl(item.applicantAvatar)
+                    || `https://ui-avatars.com/api/?name=${encodeURIComponent(item.applicantName || "A")}&background=135bec&color=fff`;
+                const status = String(item.status || "PENDING_REVIEW").toUpperCase();
+                const isDone = status === "VERIFIED_OWNERSHIP" || status === "REJECTED";
+                const roleLabel = (item.applicantRole || "landlord").toUpperCase();
+                return `
+                    <div class="approval-card bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 flex flex-col justify-between gap-5">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <img src="${avatar}" alt="${item.applicantName}" class="size-16 rounded-2xl object-cover ring-2 ring-amber-500/30">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <p class="text-lg font-bold">${item.applicantName || item.applicantEmail}</p>
+                                        <span class="text-xs font-bold bg-amber-500/10 text-amber-600 px-2.5 py-0.5 rounded-full">${roleLabel} • ${status}</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">${item.propertyTitle || "Property"} • ${item.county || "Kenya"} • Match ${item.nameMatchScore != null ? Math.round(item.nameMatchScore * 100) + "%" : "N/A"}</p>
+                                    <button type="button" onclick="openOwnershipDossier(${item.verificationId})"
+                                        class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">
+                                        <span class="material-symbols-outlined text-sm">description</span>
+                                        Inspect Documents &amp; Audit
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-actions flex items-center gap-2.5 pt-4 border-t border-gray-100 dark:border-gray-700">
+                            ${isDone ? `
+                                <div class="w-full py-2.5 px-4 rounded-2xl ${status === "VERIFIED_OWNERSHIP" ? "bg-green-500/10 text-green-600" : "bg-red-500/10 text-red-600"} text-xs font-bold text-center">
+                                    ${status === "VERIFIED_OWNERSHIP" ? "Approved & Published" : "Declined"}
+                                </div>
+                            ` : `
+                                <button type="button" onclick="handleRoleDecision(this, 'approved', ${item.verificationId}, '${(item.applicantName || "").replace(/'/g, "\\'")}', '${roleLabel}')"
+                                    class="flex-1 bg-primary text-white text-sm font-bold py-3 rounded-2xl hover:scale-[1.01] transition-all shadow-md shadow-primary/20 flex items-center justify-center gap-1.5">
+                                    <span class="material-symbols-outlined text-lg">check_circle</span>
+                                    Approve ${roleLabel}
+                                </button>
+                                <button type="button" onclick="handleRoleDecision(this, 'rejected', ${item.verificationId}, '${(item.applicantName || "").replace(/'/g, "\\'")}', '${roleLabel}')"
+                                    class="px-5 py-3 rounded-2xl bg-gray-100 dark:bg-gray-700 hover:bg-red-500/10 hover:text-red-600 text-sm font-bold transition-colors">
+                                    Decline
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderIdentityRequests(items) {
+            const grid = document.getElementById("badge-requests-grid");
+            const pendingItems = (items || []).filter(i => String(i.status || "").toUpperCase() === "PENDING");
+            document.getElementById("stat-badge-pending").textContent = String(pendingItems.length);
+            document.getElementById("nav-badge-count").textContent = String(pendingItems.length);
+
+            if (!items || items.length === 0) {
+                grid.innerHTML = `<div class="col-span-full p-6 text-center text-sm text-gray-400 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-800">No identity verification requests yet.</div>`;
+                return;
+            }
+
+            window.__identityItemsById = {};
+            grid.innerHTML = items.map(item => {
+                window.__identityItemsById[item.id] = item;
+                const avatar = window.RentifyAPI.resolveUrl(item.avatarUrl)
+                    || `https://ui-avatars.com/api/?name=${encodeURIComponent(item.fullName || "U")}&background=135bec&color=fff`;
+                const status = String(item.status || "PENDING").toUpperCase();
+                const score = item.faceMatchScore != null ? Math.round(item.faceMatchScore * 1000) / 10 + "%" : "Pending";
+                return `
+                    <div class="badge-card bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="relative shrink-0">
+                                <img src="${avatar}" alt="${item.fullName}" class="size-14 rounded-full object-cover">
+                                <span class="absolute -bottom-1 -right-1 bg-primary text-white p-0.5 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-xs">verified</span>
+                                </span>
+                            </div>
+                            <div>
+                                <p class="font-bold text-base">${item.fullName || item.email}</p>
+                                <p class="text-xs text-gray-500">${item.role || "USER"} • Match: ${score} • ${status}</p>
+                                <button type="button" onclick="openIdentityPreview(window.__identityItemsById[${item.id}])"
+                                    class="text-xs font-bold text-primary hover:underline mt-1 inline-block">
+                                    View KYC Check
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="badge-actions flex items-center gap-2 shrink-0">
+                            ${status === "VERIFIED_IDENTITY" ? `
+                                <span class="bg-primary/10 text-primary text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">verified</span> Badge Issued
+                                </span>
+                            ` : status === "REJECTED" ? `
+                                <span class="bg-red-500/10 text-red-600 text-xs font-bold px-3.5 py-2 rounded-xl">Rejected</span>
+                            ` : `
+                                <button type="button" onclick="handleBadgeDecision(this, true, ${item.id}, '${(item.fullName || "").replace(/'/g, "\\'")}')"
+                                    class="bg-primary text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:scale-105 transition-all flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">verified</span>
+                                    Issue Badge
+                                </button>
+                                <button type="button" onclick="handleBadgeDecision(this, false, ${item.id}, '${(item.fullName || "").replace(/'/g, "\\'")}')"
+                                    class="bg-gray-100 dark:bg-gray-700 text-xs font-bold px-3.5 py-2.5 rounded-xl hover:bg-red-500/10 hover:text-red-600 transition-colors">
+                                    Reject
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join("");
         }
 
         function renderUsersTable() {
@@ -561,30 +593,33 @@
             const roleFilter = document.getElementById("user-role-filter").value;
 
             const filtered = managedUsers.filter(u => {
-                const matchesText = u.name.toLowerCase().includes(query) || u.email.toLowerCase().includes(query);
-                if (!matchesText) return false;
+                const name = (u.fullName || u.name || "").toLowerCase();
+                const email = (u.email || "").toLowerCase();
+                if (query && !name.includes(query) && !email.includes(query)) return false;
                 if (roleFilter === "REVOKED") return !u.active;
-                if (roleFilter !== "all") return u.role === roleFilter;
+                if (roleFilter !== "all") return String(u.role || "").toUpperCase() === roleFilter;
                 return true;
             });
 
-            // Update revoked KPI stat
             const revokedCount = managedUsers.filter(u => !u.active).length;
-            document.getElementById("stat-revoked-total").textContent = revokedCount;
+            document.getElementById("stat-revoked-total").textContent = String(revokedCount);
 
             if (filtered.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-gray-400">No matching users found.</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = filtered.map(u => `
+            tbody.innerHTML = filtered.map(u => {
+                const avatar = window.RentifyAPI.resolveUrl(u.avatarUrl)
+                    || `https://ui-avatars.com/api/?name=${encodeURIComponent(u.fullName || "U")}&background=135bec&color=fff`;
+                return `
                 <tr class="hover:bg-gray-50/70 dark:hover:bg-gray-700/30 transition-colors ${!u.active ? 'opacity-75' : ''}">
                     <td class="py-4 px-6">
                         <div class="flex items-center gap-3">
-                            <img src="${u.avatar}" alt="${u.name}" class="size-10 rounded-full object-cover shrink-0">
+                            <img src="${avatar}" alt="${u.fullName}" class="size-10 rounded-full object-cover shrink-0">
                             <div>
                                 <p class="font-bold flex items-center gap-1">
-                                    ${u.name}
+                                    ${u.fullName || u.email}
                                     ${u.verified ? '<span class="material-symbols-outlined text-primary text-base" title="Verified">verified</span>' : ''}
                                 </p>
                                 <p class="text-xs text-gray-400">${u.email}</p>
@@ -592,15 +627,16 @@
                         </div>
                     </td>
                     <td class="py-4 px-4">
-                        <select onchange="changeUserRole('${u.id}', this.value)"
+                        <select onchange="changeUserRole(${u.id}, this.value)"
                             class="rounded-xl border-gray-200 dark:border-gray-700 dark:bg-gray-800 text-xs font-bold py-1.5 px-2.5 focus:border-primary focus:ring-primary">
                             <option value="TENANT" ${u.role === "TENANT" ? "selected" : ""}>Tenant</option>
                             <option value="LANDLORD" ${u.role === "LANDLORD" ? "selected" : ""}>Landlord</option>
                             <option value="AGENT" ${u.role === "AGENT" ? "selected" : ""}>Agent</option>
+                            <option value="ADMIN" ${u.role === "ADMIN" ? "selected" : ""}>Admin</option>
                         </select>
                     </td>
                     <td class="py-4 px-4">
-                        <button type="button" onclick="toggleUserBadge('${u.id}')"
+                        <button type="button" onclick="toggleUserBadge(${u.id})"
                             class="text-xs font-bold px-3 py-1.5 rounded-full transition-colors flex items-center gap-1 w-fit ${
                                 u.verified
                                     ? 'bg-primary/10 text-primary hover:bg-primary/20'
@@ -618,7 +654,7 @@
                         }
                     </td>
                     <td class="py-4 px-6 text-right">
-                        <button type="button" onclick="toggleUserAccess('${u.id}')"
+                        <button type="button" onclick="toggleUserAccess(${u.id}, ${!u.active})"
                             class="text-xs font-bold px-4 py-2 rounded-xl transition-all ${
                                 u.active
                                     ? 'bg-red-500/10 text-red-600 hover:bg-red-500 hover:text-white'
@@ -628,10 +664,61 @@
                         </button>
                     </td>
                 </tr>
-            `).join("");
+            `;
+            }).join("");
         }
 
-        document.addEventListener("DOMContentLoaded", renderUsersTable);
+        async function loadAdminMetrics() {
+            const metrics = await window.RentifyAPI.admin.getMetrics();
+            if (metrics) {
+                document.getElementById("stat-verified-total").textContent = Number(metrics.verifiedAccounts ?? metrics.verifiedPartners ?? 0).toLocaleString();
+                if (metrics.revokedAccounts != null) {
+                    document.getElementById("stat-revoked-total").textContent = String(metrics.revokedAccounts);
+                }
+            }
+        }
+
+        async function loadUsersTable() {
+            managedUsers = await window.RentifyAPI.admin.getUsers();
+            renderUsersTable();
+        }
+
+        async function loadAdminConsole() {
+            if (!window.RentifyAPI?.auth.getToken()) {
+                window.location.assign("Login.html?redirect=admin.html");
+                return;
+            }
+            try {
+                const user = await window.RentifyAPI.auth.me();
+                const role = String(user.role || "").toUpperCase();
+                if (!role.includes("ADMIN") && !role.includes("VERIFICATION_OFFICER")) {
+                    document.querySelector("main").innerHTML = `
+                        <div class="p-10 rounded-3xl bg-red-500/10 border border-red-500/20 text-center space-y-4">
+                            <h2 class="text-2xl font-black text-red-600">Admin Access Required</h2>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Signed in as ${user.email} (${role}). Please sign in with an Admin or Verification Officer account.</p>
+                            <a href="Login.html?redirect=admin.html" class="inline-block bg-primary text-white font-bold px-6 py-3 rounded-2xl">Sign In as Admin</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const [verifications, identityQueue] = await Promise.all([
+                    window.RentifyAPI.admin.getVerifications(),
+                    window.RentifyAPI.admin.getIdentityVerifications(),
+                    loadAdminMetrics(),
+                    loadUsersTable()
+                ]);
+                renderRoleRequests(verifications);
+                renderIdentityRequests(identityQueue);
+            } catch (err) {
+                console.error("Admin Console load error:", err);
+                if (err.status === 401 || err.status === 403) {
+                    window.location.assign("Login.html?redirect=admin.html");
+                }
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadAdminConsole);
     </script>
 </body>
 

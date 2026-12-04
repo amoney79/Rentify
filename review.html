@@ -21,6 +21,7 @@
             },
         }
     </script>
+    <script src="rentify-api.js" defer></script>
     <script src="app.js" defer></script>
 </head>
 
@@ -111,17 +112,51 @@
                     </div>
 
                     <div class="flex gap-4">
-                        <a href="admin.html"
+                        <button type="button" id="reject-case-btn"
                             class="flex-1 bg-red-500 text-white font-black py-5 rounded-3xl text-center shadow-xl shadow-red-500/20 hover:bg-red-600 transition-all text-xl">Reject
-                            Case</a>
-                        <a href="admin.html"
+                            Case</button>
+                        <button type="button" id="approve-case-btn"
                             class="flex-1 bg-primary text-white font-black py-5 rounded-3xl text-center shadow-xl shadow-primary/30 hover:scale-[1.05] transition-all text-xl">Approve
-                            Agent</a>
+                            Agent</button>
                     </div>
                 </div>
             </div>
         </main>
     </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const verificationId = new URLSearchParams(window.location.search).get("id");
+            if (!verificationId || !window.RentifyAPI?.auth.getToken()) return;
+
+            try {
+                const d = await window.RentifyAPI.admin.getVerificationDossier(verificationId);
+                document.querySelector("header h2").textContent = `Audit Case #${d.verificationId}`;
+                document.querySelector("main h1").textContent = d.applicantName || d.applicantEmail;
+                document.querySelector("main h1 + p").innerHTML = `${d.applicantRole || "Partner"} • <i>${d.county || "Nairobi, KE"}</i>`;
+                const scoreEl = document.querySelector("main h4.text-4xl");
+                if (scoreEl && d.faceMatchScore != null) {
+                    scoreEl.textContent = `${Math.round(d.faceMatchScore * 100)}% Match`;
+                }
+
+                const imgs = document.querySelectorAll("main .grid img");
+                if (imgs[0] && d.idFrontSasUrl) imgs[0].src = window.RentifyAPI.resolveUrl(d.idFrontSasUrl);
+                if (imgs[1] && (d.corporateRecordSasUrl || d.authorizationLetterSasUrl)) {
+                    imgs[1].src = window.RentifyAPI.resolveUrl(d.corporateRecordSasUrl || d.authorizationLetterSasUrl);
+                }
+
+                document.getElementById("approve-case-btn")?.addEventListener("click", async () => {
+                    await window.RentifyAPI.admin.actOnVerification(verificationId, "APPROVE");
+                    window.location.assign("admin.html");
+                });
+                document.getElementById("reject-case-btn")?.addEventListener("click", async () => {
+                    await window.RentifyAPI.admin.actOnVerification(verificationId, "REJECT", "Rejected during officer audit");
+                    window.location.assign("admin.html");
+                });
+            } catch (err) {
+                console.warn("Could not load audit dossier:", err.message);
+            }
+        });
+    </script>
 </body>
 
 </html>

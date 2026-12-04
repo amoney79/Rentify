@@ -184,13 +184,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
         var apiBaseUrl = state.apiBaseUrl.replace(/\/$/, "");
 
+        var rawViewingId = params.get("viewingId") || savedBooking.viewingId || "";
+        var viewingId = /^\d+$/.test(String(rawViewingId)) ? Number(rawViewingId) : null;
+
         try {
             var startResponse = await fetch(apiBaseUrl + "/pay", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     amount: viewingFee,
-                    phoneNumber: phoneNumber
+                    phoneNumber: phoneNumber,
+                    viewingId: viewingId,
+                    propertyName: state.propertyName
                 })
             });
             var startResult = await readApiResponse(startResponse);
@@ -226,11 +231,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (paymentStatus === "COMPLETED" || paymentStatus === "SUCCESS") {
                     var receiptParams = new URLSearchParams({
                         type: "payment",
+                        reference: reference,
                         amount: state.amountText,
                         txId: statusResult.receiptNumber || reference,
-                        property: state.propertyName,
+                        property: statusResult.propertyName || state.propertyName,
                         method: "M-Pesa"
                     });
+                    if (viewingId) receiptParams.set("viewingId", String(viewingId));
 
                     window.location.assign("success.html?" + receiptParams.toString());
                     return;

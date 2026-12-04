@@ -190,6 +190,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 const areaName = sublocationSelect.options[sublocationSelect.selectedIndex].text;
                 toast(`Filtered by location: ${areaName}`, 'primary');
             }
+            if (typeof window.__rentifyRefreshMarketplace === 'function') {
+                window.__rentifyRefreshMarketplace();
+            }
+        });
+
+        countySelect.addEventListener('change', () => {
+            if (typeof window.__rentifyRefreshMarketplace === 'function') {
+                window.__rentifyRefreshMarketplace();
+            }
         });
     }
 
@@ -297,7 +306,89 @@ document.addEventListener('DOMContentLoaded', () => {
     const noListingsMessage = document.getElementById('no-listings-message');
     const loadMoreListings = document.getElementById('load-more-listings');
     const categorySearch = document.getElementById('category-property-search');
-    const propertyCards = propertyListings?.querySelectorAll('[data-categories]') ?? [];
+    let propertyCards = propertyListings?.querySelectorAll('[data-categories]') ?? [];
+
+    function mapPropertyCategories(prop) {
+        const pt = String(prop.propertyType || '').toLowerCase();
+        const title = String(prop.title || '').toLowerCase();
+        const cats = new Set();
+        if (pt.includes('apartment') || pt.includes('penthouse') || title.includes('apartment') || title.includes('loft')) cats.add('apartments');
+        if (pt.includes('villa') || pt.includes('house') || pt.includes('mansion') || title.includes('house') || title.includes('villa')) cats.add('houses');
+        if (pt.includes('bedsitter') || pt.includes('shared') || pt.includes('room') || title.includes('bedsitter')) cats.add('shared');
+        if (pt.includes('studio') || title.includes('studio') || title.includes('furnished') || title.includes('airbnb')) cats.add('furnished');
+        if (pt.includes('office') || title.includes('office')) cats.add('office');
+        if (pt.includes('land') || pt.includes('plot')) cats.add('land');
+        if (pt.includes('penthouse') || pt.includes('villa') || title.includes('luxury') || Number(prop.price) >= 60000) cats.add('luxury');
+        if (cats.size === 0) cats.add('apartments');
+        return Array.from(cats).join(' ');
+    }
+
+    function renderBackendMarketplaceCards(properties) {
+        if (!propertyListings || !Array.isArray(properties) || properties.length === 0) return;
+
+        propertyListings.innerHTML = '';
+        properties.forEach((p) => {
+            const card = document.createElement('a');
+            const imgSrc = window.RentifyAPI ? window.RentifyAPI.resolveUrl(p.imageUrl) : (p.imageUrl || '');
+            const locationText = p.location || [p.sublocation, p.county].filter(Boolean).join(', ') || 'Kenya';
+            const query = new URLSearchParams({
+                id: String(p.id),
+                property: p.title || 'Property',
+                rent: String(p.price || 0),
+                location: locationText,
+                image: imgSrc
+            });
+            card.href = `property-details.html?${query.toString()}`;
+            card.className = 'bg-white rounded-sm overflow-hidden hover:shadow-lg transition-all border border-gray-100 group flex flex-col';
+            card.dataset.propertyId = String(p.id);
+            card.dataset.categories = mapPropertyCategories(p);
+            card.dataset.county = String(p.county || '').toLowerCase();
+            card.dataset.sublocation = String(p.sublocation || '').toLowerCase();
+
+            const verifiedBadge = p.landlordIdentityStatus === 'VERIFIED_IDENTITY'
+                ? '<span class="absolute top-2 left-2 bg-primary/90 text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5"><span class="material-symbols-outlined !text-[10px]">verified</span>Verified</span>'
+                : '';
+
+            card.innerHTML = `
+                <div class="aspect-square relative overflow-hidden bg-gray-50">
+                    <img src="${imgSrc || 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80'}"
+                        alt="${(p.title || 'Property').replace(/"/g, '&quot;')}"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    ${verifiedBadge}
+                </div>
+                <div class="p-3 flex flex-col flex-1">
+                    <h3 class="text-xs text-gray-700 line-clamp-2 mb-2 h-8">${p.title || 'Rental Unit'}</h3>
+                    <div class="mt-auto">
+                        <p class="text-primary font-black text-sm mb-1 uppercase tracking-tighter italic">KSh ${Number(p.price || 0).toLocaleString('en-KE')}</p>
+                        <div class="flex items-center justify-between text-[10px] text-gray-400 font-semibold">
+                            <span class="truncate">${locationText}</span>
+                            <span>${p.bedrooms ?? 1} BR</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            propertyListings.appendChild(card);
+        });
+
+        propertyCards = propertyListings.querySelectorAll('[data-categories]');
+        updateCategoryListings(recommendationSection?.dataset.selectedCategory || '');
+    }
+
+    async function loadMarketplaceFromBackend() {
+        if (!propertyListings || !window.RentifyAPI) return;
+        try {
+            const list = await window.RentifyAPI.properties.getPublic();
+            if (Array.isArray(list) && list.length > 0) {
+                renderBackendMarketplaceCards(list);
+            }
+        } catch (err) {
+            console.warn('Could not load backend properties for marketplace:', err.message);
+        }
+    }
+
+    window.__rentifyRefreshMarketplace = () => {
+        updateCategoryListings(recommendationSection?.dataset.selectedCategory || '');
+    };
 
     categoryToggle?.addEventListener('click', () => {
         const isExpanded = categoryToggle.getAttribute('aria-expanded') === 'true';
@@ -340,18 +431,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const updateCategoryListings = (category = '') => {
         const searchTerm = categorySearch?.value.trim() || marketplaceSearch?.value.trim() || '';
+        const selectedCounty = (countySelect?.value || '').toLowerCase().trim();
+        const selectedSub = (sublocationSelect?.value || '').toLowerCase().replace(/-/g, ' ').trim();
         const visibleCount = rankAndFilter(propertyCards, searchTerm, cardSearchTerms);
 
         propertyCards.forEach((card) => {
             if (category && !card.dataset.categories.split(/\s+/).includes(category)) {
                 card.classList.add('hidden');
             }
+            if (selectedCounty && card.dataset.county && !card.dataset.county.includes(selectedCounty) && !card.textContent.toLowerCase().includes(selectedCounty)) {
+                card.classList.add('hidden');
+            }
+            if (selectedSub && !card.textContent.toLowerCase().includes(selectedSub) && !(card.dataset.sublocation || '').includes(selectedSub)) {
+                card.classList.add('hidden');
+            }
         });
 
-        const categoryCount = category
+        const categoryCount = (category || selectedCounty || selectedSub)
             ? Array.from(propertyCards).filter((card) => !card.classList.contains('hidden')).length
             : visibleCount;
-        const hasSearch = Boolean(searchTerm);
+        const hasSearch = Boolean(searchTerm || selectedCounty || selectedSub);
         if (listingCount) {
             listingCount.textContent = category || hasSearch
                 ? `${categoryCount} ${categoryCount === 1 ? 'listing' : 'listings'}`
@@ -364,6 +463,24 @@ document.addEventListener('DOMContentLoaded', () => {
             listingSectionTitle.textContent = hasSearch ? 'Search Results' : 'Recommended for You';
         }
     };
+
+    document.querySelectorAll('.quick-filter-pill').forEach((pill) => {
+        pill.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (marketplaceSearch) {
+                marketplaceSearch.value = pill.textContent.trim();
+                updateCategoryListings(recommendationSection?.dataset.selectedCategory || '');
+                recommendationSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    document.querySelector('.mega-search-btn')?.addEventListener('click', () => {
+        updateCategoryListings(recommendationSection?.dataset.selectedCategory || '');
+        recommendationSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    loadMarketplaceFromBackend();
 
     categoryButtons.forEach(button => {
         button.addEventListener('click', () => {
@@ -429,45 +546,45 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- EXPLORE & FILTER SIDEBAR ENGINE ---
     // ==========================================
 
-    const propertiesData = [
+    let propertiesData = [
         {
             id: 1,
-            title: 'Luxury 2BR Loft in Downtown Nairobi',
+            title: 'Silver Towers Unit 4B',
             type: 'Apartment',
-            price: 3500,
+            price: 75000,
             bedrooms: 2,
-            location: "Westlands, Nairobi",
-            amenities: ['WiFi', 'Gym'],
-            tag: "New Listing",
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDislB9eDStdQfVeUXT-SyVYIktdYj4dn1rLs71l6k9U2PyNGYNNFrTSNc9vpmx-1nxZvV3C7xTOHKuL_z-JzyJlV_T9zSmkLpWqQELXWnwdeBWTC_gAwAsO4XuJ9XTTKaNGxd6KvkFkqfHdtlaykJTFfvzJjU7r5Dz5nFelagyTDehv6EwDvE3Dmm0Pv4IBvdDn6HaikyLJuu5BGtc6TRELsBd5pTZoYhKM13gtdCCDe07Kg4J7KzTaxaSxrK6staX7TwHfOMKMTQ"
-        },
-        {
-            id: 2,
-            title: 'Modern 3BR House with Garden in Karen',
-            type: 'Villas',
-            price: 8500,
-            bedrooms: 4,
-            location: "Karen, Nairobi",
-            amenities: ['WiFi', 'Gym', 'Pool'],
-            tag: "Featured",
-            image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80"
+            location: "Kilimani, Nairobi",
+            amenities: ['WiFi', 'Pool', 'Gym', 'Parking'],
+            tag: "Verified",
+            image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=80"
         },
         {
             id: 3,
-            title: "Urban Heights Studio",
-            type: "Apartment",
-            price: 3000,
+            title: 'Modern 1BR Studio - Westlands',
+            type: 'Apartment',
+            price: 35000,
             bedrooms: 1,
-            location: "Kilimani, Nairobi",
-            amenities: ["WiFi", "Parking"],
-            tag: "Popular",
+            location: "Westlands, Nairobi",
+            amenities: ['WiFi', 'Gym', 'Parking'],
+            tag: "New Listing",
             image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+            id: 5,
+            title: 'Modern 3BR Garden Villa - Karen',
+            type: 'Villas',
+            price: 85000,
+            bedrooms: 3,
+            location: "Karen, Nairobi",
+            amenities: ['WiFi', 'Pool', 'Parking'],
+            tag: "Featured",
+            image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80"
         }
     ];
 
     const filterState = {
-        minPrice: 3000,
-        maxPrice: 12000,
+        minPrice: 5000,
+        maxPrice: 200000,
         propertyType: "All",
         bedrooms: 0,
         amenities: [],
@@ -496,8 +613,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const scrollContainer = document.getElementById('results-scroll-container');
     const resetBtn = document.getElementById('reset-filters-btn');
 
-    const minLimit = 1500;
-    const maxLimit = 12000;
+    const minLimit = 5000;
+    const maxLimit = 200000;
 
     // Price Slider Updates
     function updateSlider() {
@@ -506,8 +623,8 @@ document.addEventListener('DOMContentLoaded', () => {
         let minValue = parseInt(minSlider.value);
         let maxValue = parseInt(maxSlider.value);
 
-        if (minValue > maxValue - 500) {
-            minSlider.value = maxValue - 500;
+        if (minValue > maxValue - 2500) {
+            minSlider.value = maxValue - 2500;
             minValue = parseInt(minSlider.value);
         }
 
@@ -648,8 +765,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Reset Action
     resetBtn?.addEventListener('click', () => {
-        if (minSlider) minSlider.value = 3000;
-        if (maxSlider) maxSlider.value = 12000;
+        if (minSlider) minSlider.value = 5000;
+        if (maxSlider) maxSlider.value = 200000;
         filterState.propertyType = "All";
         filterState.bedrooms = 0;
         filterState.amenities = [];
@@ -667,6 +784,29 @@ document.addEventListener('DOMContentLoaded', () => {
         updateBedroomDisplay();
     });
 
+    async function loadExploreFromBackend() {
+        if (!resultsContainer || !window.RentifyAPI) return;
+        try {
+            const list = await window.RentifyAPI.properties.getPublic();
+            if (Array.isArray(list) && list.length > 0) {
+                propertiesData = list.map((p) => ({
+                    id: p.id,
+                    title: p.title || 'Property',
+                    type: p.propertyType || 'Apartment',
+                    price: Number(p.price || 0),
+                    bedrooms: Number(p.bedrooms || 1),
+                    location: p.location || [p.sublocation, p.county].filter(Boolean).join(', ') || 'Kenya',
+                    amenities: Array.isArray(p.amenities) ? p.amenities : [],
+                    tag: p.isFeatured ? 'Featured' : (p.verificationStatus === 'VERIFIED_OWNERSHIP' ? 'Verified' : 'Available'),
+                    image: window.RentifyAPI.resolveUrl(p.imageUrl) || 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80'
+                }));
+                applyFilters();
+            }
+        } catch (err) {
+            console.warn('Could not load backend properties for Explore:', err.message);
+        }
+    }
+
     // Initialize Explore components if present
     if (minSlider && maxSlider) {
         minSlider.addEventListener('input', updateSlider);
@@ -674,3 +814,24 @@ document.addEventListener('DOMContentLoaded', () => {
         updateSlider();
     }
     updateBedroomDisplay();
+    loadExploreFromBackend();
+
+    // Update header user/unread indicators when authenticated
+    if (window.RentifyAPI?.auth.getToken()) {
+        const storedUser = window.RentifyAPI.auth.getUser();
+        const headerAccountName = document.querySelector('.desktop-account-actions a[href="profile.html"] span.font-bold.text-sm');
+        if (headerAccountName && storedUser?.fullName) {
+            headerAccountName.textContent = storedUser.fullName.split(/\s+/)[0];
+        }
+        window.RentifyAPI.chat.getConversations()
+            .then((convs) => {
+                if (!Array.isArray(convs)) return;
+                const totalUnread = convs.reduce((sum, c) => sum + (Number(c.unreadCount) || 0), 0);
+                const msgBadge = document.querySelector('.desktop-account-actions a[href="chat.html"] span.rounded-full');
+                if (msgBadge) {
+                    msgBadge.textContent = String(totalUnread);
+                    msgBadge.classList.toggle('hidden', totalUnread === 0);
+                }
+            })
+            .catch(() => null);
+    }

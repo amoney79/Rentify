@@ -21,6 +21,7 @@
             },
         }
     </script>
+    <script src="rentify-api.js" defer></script>
     <script src="app.js" defer></script>
     <script src="property-details.js" defer></script>
 </head>
@@ -88,14 +89,14 @@
                                 <div id="maxThumb"
                                     class="absolute -top-2 size-6 bg-white border-4 border-primary rounded-full shadow-lg ring-4 ring-primary/10 -translate-x-1/2 pointer-events-none transition-all duration-75">
                                 </div>
-                                <input type="range" id="priceRangeMin" min="1500" max="12000" step="500" value="3000"
+                                <input type="range" id="priceRangeMin" min="5000" max="200000" step="2500" value="5000"
                                     class="absolute w-full h-full opacity-0 cursor-pointer pointer-events-auto z-20" />
-                                <input type="range" id="priceRangeMax" min="1500" max="12000" step="500" value="12000"
+                                <input type="range" id="priceRangeMax" min="5000" max="200000" step="2500" value="200000"
                                     class="absolute w-full h-full opacity-0 cursor-pointer pointer-events-auto z-20" />
                             </div>
                             <div class="flex justify-between mt-6 text-base font-black">
-                                <span id="minPriceLabel" class="text-primary">KES 3,000</span>
-                                <span id="maxPriceLabel" class="text-primary">KES 12,000+</span>
+                                <span id="minPriceLabel" class="text-primary">KES 5,000</span>
+                                <span id="maxPriceLabel" class="text-primary">KES 200,000+</span>
                             </div>
                         </div>
                     </section>

@@ -2,9 +2,11 @@ document.addEventListener("DOMContentLoaded", function () {
     var params = new URLSearchParams(window.location.search);
     var savedProperty = JSON.parse(localStorage.getItem("selectedProperty") || "{}");
 
+    var rawPropertyId = params.get("id") || savedProperty.id || "";
+    var numericPropertyId = /^\d+$/.test(String(rawPropertyId)) ? Number(rawPropertyId) : null;
     var propertyName = params.get("property") || savedProperty.title || "Silver Towers Unit 4B";
-    var rawRent = params.get("rent") || savedProperty.rent || savedProperty.price || "15000";
-    var numericRent = parseFloat(String(rawRent).replace(/[^0-9.]/g, "")) || 15000;
+    var rawRent = params.get("rent") || savedProperty.rent || savedProperty.price || "75000";
+    var numericRent = parseFloat(String(rawRent).replace(/[^0-9.]/g, "")) || 75000;
     var viewingFee = Math.round(numericRent * 0.1);
     var formattedFee = "KES " + viewingFee.toLocaleString("en-KE");
 
@@ -15,13 +17,15 @@ document.addEventListener("DOMContentLoaded", function () {
     defaultDate.setDate(today.getDate() + 1);
 
     var state = {
+        propertyId: numericPropertyId,
         propertyName: propertyName,
         numericRent: numericRent,
         formattedFee: formattedFee,
         viewYear: defaultDate.getFullYear(),
         viewMonth: defaultDate.getMonth(),
         selectedDate: defaultDate,
-        selectedSlot: "09:00 AM"
+        selectedSlot: "09:00 AM",
+        isSubmitting: false
     };
 
     var els = {
@@ -39,6 +43,13 @@ document.addEventListener("DOMContentLoaded", function () {
         confirmDesktop: document.getElementById("confirm-btn-desktop"),
         confirmMobile: document.getElementById("confirm-btn-mobile")
     };
+
+    function formatIsoDate(dateObj) {
+        var y = dateObj.getFullYear();
+        var m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        var d = String(dateObj.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+    }
 
     function formatLongDate(dateObj) {
         return dateObj.toLocaleDateString("en-US", {
@@ -121,6 +132,19 @@ document.addEventListener("DOMContentLoaded", function () {
         syncSummaryAndLinks();
     }
 
+    function buildPaymentUrl(viewingId) {
+        var longDate = formatLongDate(state.selectedDate);
+        var paymentParams = new URLSearchParams({
+            property: state.propertyName,
+            rent: String(state.numericRent),
+            date: longDate,
+            time: state.selectedSlot
+        });
+        if (state.propertyId) paymentParams.set("propertyId", String(state.propertyId));
+        if (viewingId) paymentParams.set("viewingId", String(viewingId));
+        return "payment.html?" + paymentParams.toString();
+    }
+
     function syncSummaryAndLinks() {
         var longDate = formatLongDate(state.selectedDate);
         var shortDate = formatShortDate(state.selectedDate);
@@ -133,23 +157,69 @@ document.addEventListener("DOMContentLoaded", function () {
         if (els.mobileFee) els.mobileFee.textContent = state.formattedFee;
 
         var bookingPayload = {
+            propertyId: state.propertyId,
             property: state.propertyName,
             rent: state.numericRent,
             selectedDate: longDate,
+            isoDate: formatIsoDate(state.selectedDate),
             selectedSlot: state.selectedSlot
         };
         localStorage.setItem("rentifyBooking", JSON.stringify(bookingPayload));
 
-        var paymentParams = new URLSearchParams({
-            property: state.propertyName,
-            rent: String(state.numericRent),
-            date: longDate,
-            time: state.selectedSlot
-        });
-        var targetUrl = "payment.html?" + paymentParams.toString();
-
+        var targetUrl = buildPaymentUrl(null);
         if (els.confirmDesktop) els.confirmDesktop.href = targetUrl;
         if (els.confirmMobile) els.confirmMobile.href = targetUrl;
+    }
+
+    async function handleConfirmBooking(event) {
+        event.preventDefault();
+        if (state.isSubmitting) return;
+
+        if (!window.RentifyAPI?.auth.getToken()) {
+            var currentUrl = window.location.pathname.split("/").pop() + window.location.search;
+            window.location.assign("Login.html?redirect=" + encodeURIComponent(currentUrl));
+            return;
+        }
+
+        state.isSubmitting = true;
+        if (els.confirmDesktop) els.confirmDesktop.textContent = "Reserving Slot...";
+        if (els.confirmMobile) els.confirmMobile.textContent = "Reserving...";
+
+        try {
+            var targetPropertyId = state.propertyId;
+            if (!targetPropertyId) {
+                var list = await window.RentifyAPI.properties.getPublic();
+                if (Array.isArray(list) && list.length > 0) {
+                    var matched = list.find(function (p) {
+                        return p.title && p.title.toLowerCase() === state.propertyName.toLowerCase();
+                    }) || list[0];
+                    targetPropertyId = matched.id;
+                    state.propertyId = matched.id;
+                }
+            }
+
+            var viewing = null;
+            if (targetPropertyId) {
+                viewing = await window.RentifyAPI.viewings.schedule({
+                    propertyId: targetPropertyId,
+                    viewingDate: formatIsoDate(state.selectedDate),
+                    viewingTime: state.selectedSlot,
+                    notes: "Viewing scheduled via Rentify web portal."
+                });
+            }
+
+            var existingBooking = JSON.parse(localStorage.getItem("rentifyBooking") || "{}");
+            existingBooking.viewingId = viewing?.id || null;
+            existingBooking.propertyId = targetPropertyId;
+            localStorage.setItem("rentifyBooking", JSON.stringify(existingBooking));
+
+            window.location.assign(buildPaymentUrl(viewing?.id || null));
+        } catch (err) {
+            alert(err.message || "Could not reserve your viewing slot. Please try again.");
+            state.isSubmitting = false;
+            if (els.confirmDesktop) els.confirmDesktop.textContent = "Confirm & Pay";
+            if (els.confirmMobile) els.confirmMobile.textContent = "Confirm & Pay";
+        }
     }
 
     els.prevMonthBtn.addEventListener("click", function () {
@@ -175,6 +245,9 @@ document.addEventListener("DOMContentLoaded", function () {
             selectSlot(btn);
         });
     });
+
+    els.confirmDesktop?.addEventListener("click", handleConfirmBooking);
+    els.confirmMobile?.addEventListener("click", handleConfirmBooking);
 
     renderCalendar();
     syncSummaryAndLinks();

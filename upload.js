@@ -1,12 +1,21 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const  apiBase = document.body.dataset.apiBase || "";
     const form = document.getElementById("kyc-form");
     const docNumberInput = document.getElementById("id-number");
     const submitBtn = document.getElementById("submit-btn");
     const submitLabel = document.getElementById("submit-label");
-    const errorEl =  document.getElementById("form-error");
+    const errorEl = document.getElementById("form-error");
 
     const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
+
+    function showError(message) {
+        errorEl.textContent = message;
+        errorEl.classList.remove("hidden");
+    }
+
+    function clearError() {
+        errorEl.textContent = "";
+        errorEl.classList.add("hidden");
+    }
 
     function setupImagePicker(inputId, previewId, placeholderId, dropzoneId) {
         const input = document.getElementById(inputId);
@@ -15,12 +24,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const dropzone = document.getElementById(dropzoneId);
 
         function handleFile(file) {
-            if(!file) return;
-            if(!file.type.startsWith("image/")) {
+            if (!file) return;
+            if (!file.type || !file.type.startsWith("image/")) {
                 showError("Please select a valid image file (JPG, PNG, or WebP).");
                 return;
             }
-            if(file.size > MAX_FILE_SIZE_BYTES) {
+            if (file.size > MAX_FILE_SIZE_BYTES) {
                 showError("Each image must be 5 MB or smaller.");
                 return;
             }
@@ -30,24 +39,22 @@ document.addEventListener("DOMContentLoaded", () => {
             reader.onload = (e) => {
                 preview.src = e.target.result;
                 preview.classList.remove("hidden");
-                placeholder.classList.add("bg-black/50", "text-white", "rounded-2xl", "pyy-2", "px-4");
-
+                placeholder.classList.add("bg-black/50", "text-white", "rounded-2xl", "py-2", "px-4");
             };
             reader.readAsDataURL(file);
         }
-        
+
         input.addEventListener("change", () => {
             if (input.files && input.files[0]) {
-                handleFile(input.files);
+                handleFile(input.files[0]);
             }
         });
 
         ["dragenter", "dragover"].forEach((evt) => {
-            dropzone.addEvenetListener(evt, (e) => {
+            dropzone.addEventListener(evt, (e) => {
                 e.preventDefault();
                 dropzone.classList.add("border-primary");
             });
-            
         });
 
         ["dragleave", "drop"].forEach((evt) => {
@@ -58,8 +65,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         dropzone.addEventListener("drop", (e) => {
-            const file = e.dataTransfer?.file?.[0];
-            if(file) {
+            const file = e.dataTransfer?.files?.[0];
+            if (file) {
                 const dt = new DataTransfer();
                 dt.items.add(file);
                 input.files = dt.files;
@@ -83,75 +90,54 @@ document.addEventListener("DOMContentLoaded", () => {
         "id-back-dropzone"
     );
 
-    function showError(message) {
-        errorEl.textContent = message;
-        errorEl.classList.remove("hidden");
-    }
-
-    function clearError() {
-        errorEl.textContent = "";
-        errorEl.classList.add("hidden");
-        
-    }
-
     function setLoading(isLoading) {
         submitBtn.disabled = isLoading;
-        submitLabel.textContent = isLoading ? "Uploading..." : "Continue  to Face Check";
-        
+        submitLabel.textContent = isLoading ? "Uploading..." : "Continue to Face Check";
     }
 
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
         clearError();
 
+        if (!window.RentifyAPI?.auth.getToken()) {
+            showError("Please sign in first before submitting verification documents.");
+            setTimeout(() => {
+                window.location.href = `Login.html?redirect=${encodeURIComponent("upload.html")}`;
+            }, 1200);
+            return;
+        }
+
         const documentNumber = docNumberInput.value.trim();
         const frontFile = frontInput.files?.[0];
         const backFile = backInput.files?.[0];
 
-        if(!documentNumber) {
+        if (!documentNumber) {
             showError("Please enter your National ID number.");
             docNumberInput.focus();
             return;
         }
-        if(!frontFile || !backFile) {
-            showError("Please upload both the front and back of your ID document.");
+        if (!frontFile) {
+            showError("Please upload the front of your ID document.");
             return;
         }
 
-        const payload = new FormData();
-        payload.append("documentNumber", documentNumber);
-        payload.append("frontImage",frontFile);
-        payload.append("backImage", backFile);
-
-        //Do Not set Content -Type manually for FormData; the browser adds the multipart boundary.
-        const headers = {} ;
-        const token = localStorage.getItem("rentify_token");
-        if(token) {
-            headers["Authorization"] = `Bearer ${token}`;
-        }
         setLoading(true);
         try {
-            const response = await fetch(`${apiBase}/api/kyc/identity`, {
-                method: "POST",
-                headers,
-                body: payload,
+            const data = await window.RentifyAPI.verification.uploadId({
+                frontFile,
+                backFile,
+                idNumber: documentNumber,
+                documentType: "NATIONAL_ID_FRONT"
             });
 
-            if(!response.ok) {
-                const errBody = await response.json().catch(() => ({}));
-                throw new Error(errBody.message || `Upload failed (${response.status})`);
-                
-            }
-
-            const data = await response.json().catch(() => ({}));
-            const nextUrl = data.verificationId
-                ? `liveness.html? verificationId=${encodeURIComponent(data.verificationId)}`
+            const verificationId = data?.id || data?.verificationId;
+            const nextUrl = verificationId
+                ? `liveness.html?verificationId=${encodeURIComponent(verificationId)}`
                 : "liveness.html";
             window.location.href = nextUrl;
         } catch (err) {
-            showError(err.message || "Network error while uploading docmunets.");
+            showError(err.message || "Network error while uploading documents.");
             setLoading(false);
         }
     });
-
 });

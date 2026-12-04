@@ -21,6 +21,7 @@
             },
         }
     </script>
+    <script src="rentify-api.js" defer></script>
     <script src="app.js" defer></script>
 </head>
 
@@ -41,53 +42,197 @@
             <div class="text-primary font-black text-lg">Step 2</div>
         </header>
 
-        <main class="flex-1 max-w-2xl mx-auto w-full p-6 md:p-8 flex flex-col items-center text-center space-y-8 pb-32">
-            <div class="space-y-4">
+        <main class="flex-1 max-w-2xl mx-auto w-full p-6 md:p-8 flex flex-col items-center text-center space-y-6 pb-32">
+            <div class="space-y-3">
                 <h1 class="text-4xl md:text-5xl font-black leading-tight">Almost Verified</h1>
-                <p class="text-gray-500 font-medium px-4">Slowly turn your head inside the frame to confirm your
-                    biometric identity.</p>
+                <p class="text-gray-500 font-medium px-4">Capture a clear live selfie or upload a portrait photo to match against your government ID.</p>
             </div>
 
             <!-- Face Frame -->
-            <div class="relative group mt-8">
+            <div class="relative group mt-4">
                 <div
                     class="size-64 md:size-80 rounded-full border-8 border-primary relative overflow-hidden bg-gray-900 shadow-[0_0_80px_rgba(19,91,236,0.3)] ring-8 ring-primary/10">
-                    <div class="absolute inset-0 bg-cover bg-center brightness-75 transition-all duration-700 group-hover:brightness-100 group-hover:scale-110"
+                    <video id="liveness-video" autoplay playsinline muted class="hidden absolute inset-0 w-full h-full object-cover scale-x-[-1]"></video>
+                    <img id="selfie-preview" alt="Selfie preview" class="hidden absolute inset-0 w-full h-full object-cover" />
+                    <div id="default-face-bg" class="absolute inset-0 bg-cover bg-center brightness-75 transition-all duration-700"
                         style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5vsJ6mDBdboCFsh9JaBAyoUkJx_LTOgQI16joJ1Eg8C-KkjXHYeBitgDyv9fJshGXnmHuemv0TYeXp7Hyk0t_EQuNRtF6s3-W0ou8nAzD6Qp3J9XsDurYI-87NwE0-i6o8vQGoZb7ysi8-azKRHo17L56VMftPRh5HsqQTQKiPuRwyiAhkgxevgofim28NL4WtWYzWh3w_EQMomij4Aag9axtOZX3gQ4CpXD-gbT_Xw1EBBOZeowh-PCm60DDsyCysXhPNWWnOjc')">
                     </div>
 
                     <!-- Scanning Animation -->
-                    <div class="absolute inset-0 border-[24px] border-[#101622]/90 rounded-full z-10"></div>
+                    <div class="absolute inset-0 border-[16px] border-[#101622]/70 rounded-full z-10 pointer-events-none"></div>
                     <div
-                        class="absolute top-1/2 left-0 w-full h-1.5 bg-primary/60 animate-pulse shadow-[0_0_30px_#135bec] z-20">
-                    </div>
-
-                    <!-- Overlay Grid -->
-                    <div class="absolute inset-0 opacity-10 pointer-events-none"
-                        style="background-image: radial-gradient(#135bec 1px, transparent 1px); background-size: 20px 20px;">
+                        class="absolute top-1/2 left-0 w-full h-1 bg-primary/60 animate-pulse shadow-[0_0_30px_#135bec] z-20 pointer-events-none">
                     </div>
                 </div>
 
                 <!-- Status Badge -->
                 <div
-                    class="absolute -bottom-4 bg-white dark:bg-gray-800 px-6 py-2 rounded-full border border-gray-100 dark:border-gray-700 shadow-xl flex items-center gap-2">
-                    <span class="size-2 bg-green-500 rounded-full animate-ping"></span>
-                    <span class="text-xs font-black uppercase tracking-widest text-primary">Biometric Sensor
-                        Active</span>
+                    class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-800 px-5 py-2 rounded-full border border-gray-100 dark:border-gray-700 shadow-xl flex items-center gap-2 whitespace-nowrap z-30">
+                    <span id="sensor-dot" class="size-2 bg-green-500 rounded-full animate-ping"></span>
+                    <span id="sensor-label" class="text-xs font-black uppercase tracking-widest text-primary">Biometric Sensor Ready</span>
                 </div>
             </div>
 
-            <div class="flex-1"></div>
+            <!-- Camera & File Controls -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+                <button type="button" id="start-camera-btn"
+                    class="px-5 py-3 rounded-2xl bg-primary/10 text-primary font-bold text-sm hover:bg-primary hover:text-white transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">photo_camera</span>
+                    Use Camera
+                </button>
+                <button type="button" id="capture-selfie-btn"
+                    class="hidden px-5 py-3 rounded-2xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">camera</span>
+                    Capture Selfie
+                </button>
+                <label class="px-5 py-3 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-bold text-sm hover:border-primary border border-transparent cursor-pointer transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">upload_file</span>
+                    <span id="selfie-upload-label">Upload Selfie Photo</span>
+                    <input type="file" id="selfie-file-input" accept="image/jpeg,image/png,image/webp" capture="user" class="hidden" />
+                </label>
+            </div>
 
-            <div class="w-full space-y-4">
-                <a href="success.html"
-                    class="w-full bg-primary text-white font-black py-5 rounded-[24px] shadow-2xl shadow-primary/40 flex items-center justify-center gap-2 hover:scale-[1.05] transition-all text-xl">Finish
-                    & Submit Application</a>
-                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Encrypted SSL Secure
-                    Verification 🔒</p>
+            <p id="liveness-feedback" class="hidden text-sm font-semibold px-4 py-3 rounded-2xl w-full"></p>
+
+            <div class="w-full space-y-4 pt-2">
+                <button type="button" id="submit-liveness-btn"
+                    class="w-full bg-primary text-white font-black py-5 rounded-[24px] shadow-2xl shadow-primary/40 flex items-center justify-center gap-2 hover:scale-[1.02] disabled:opacity-60 transition-all text-xl">
+                    <span id="submit-liveness-label">Finish &amp; Submit Application</span>
+                    <span class="material-symbols-outlined">verified_user</span>
+                </button>
+                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Encrypted SSL Secure Verification</p>
             </div>
         </main>
     </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const video = document.getElementById("liveness-video");
+            const preview = document.getElementById("selfie-preview");
+            const defaultBg = document.getElementById("default-face-bg");
+            const startCameraBtn = document.getElementById("start-camera-btn");
+            const captureBtn = document.getElementById("capture-selfie-btn");
+            const fileInput = document.getElementById("selfie-file-input");
+            const uploadLabel = document.getElementById("selfie-upload-label");
+            const feedback = document.getElementById("liveness-feedback");
+            const submitBtn = document.getElementById("submit-liveness-btn");
+            const submitLabel = document.getElementById("submit-liveness-label");
+            const sensorLabel = document.getElementById("sensor-label");
+
+            let activeStream = null;
+            let capturedFile = null;
+
+            function showFeedback(message, isError = false) {
+                feedback.textContent = message;
+                feedback.className = `text-sm font-semibold px-4 py-3 rounded-2xl w-full ${
+                    isError ? "bg-red-500/10 text-red-600" : "bg-green-500/10 text-green-600"
+                }`;
+                feedback.classList.remove("hidden");
+            }
+
+            function stopCamera() {
+                if (activeStream) {
+                    activeStream.getTracks().forEach((t) => t.stop());
+                    activeStream = null;
+                }
+                video.classList.add("hidden");
+                captureBtn.classList.add("hidden");
+            }
+
+            startCameraBtn.addEventListener("click", async () => {
+                feedback.classList.add("hidden");
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showFeedback("Camera is not available in this browser. Please upload a selfie photo instead.", true);
+                    return;
+                }
+                try {
+                    activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+                    video.srcObject = activeStream;
+                    video.classList.remove("hidden");
+                    preview.classList.add("hidden");
+                    defaultBg.classList.add("hidden");
+                    captureBtn.classList.remove("hidden");
+                    sensorLabel.textContent = "Camera Active";
+                } catch (err) {
+                    showFeedback("Could not access camera (" + err.message + "). You can upload a selfie photo instead.", true);
+                }
+            });
+
+            captureBtn.addEventListener("click", () => {
+                if (!video.videoWidth) return;
+                const canvas = document.createElement("canvas");
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(video, 0, 0);
+                canvas.toBlob((blob) => {
+                    if (!blob) return;
+                    capturedFile = new File([blob], `selfie_${Date.now()}.jpg`, { type: "image/jpeg" });
+                    preview.src = URL.createObjectURL(blob);
+                    preview.classList.remove("hidden");
+                    defaultBg.classList.add("hidden");
+                    stopCamera();
+                    sensorLabel.textContent = "Selfie Captured";
+                    showFeedback("Selfie captured! Click 'Finish & Submit Application' to verify.", false);
+                }, "image/jpeg", 0.92);
+            });
+
+            fileInput.addEventListener("change", () => {
+                const file = fileInput.files?.[0];
+                if (!file) return;
+                stopCamera();
+                capturedFile = file;
+                uploadLabel.textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    preview.src = e.target.result;
+                    preview.classList.remove("hidden");
+                    defaultBg.classList.add("hidden");
+                };
+                reader.readAsDataURL(file);
+                sensorLabel.textContent = "Selfie Selected";
+                feedback.classList.add("hidden");
+            });
+
+            submitBtn.addEventListener("click", async () => {
+                if (!window.RentifyAPI?.auth.getToken()) {
+                    showFeedback("Please sign in first to complete verification.", true);
+                    setTimeout(() => {
+                        window.location.href = `Login.html?redirect=${encodeURIComponent("liveness.html")}`;
+                    }, 1200);
+                    return;
+                }
+                if (!capturedFile) {
+                    showFeedback("Please capture a camera selfie or upload a selfie photo first.", true);
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitLabel.textContent = "Verifying Face Match...";
+                feedback.classList.add("hidden");
+
+                try {
+                    const result = await window.RentifyAPI.verification.biometricCheck(capturedFile);
+                    await window.RentifyAPI.auth.me().catch(() => null);
+
+                    const status = String(result?.status || "").toUpperCase();
+                    if (status === "VERIFIED_IDENTITY") {
+                        window.location.href = "success.html?type=verification";
+                    } else {
+                        showFeedback(result?.rejectionReason || "Biometric check requires manual review or retry.", true);
+                        submitBtn.disabled = false;
+                        submitLabel.textContent = "Retry Verification";
+                    }
+                } catch (err) {
+                    showFeedback(err.message || "Could not complete biometric check.", true);
+                    submitBtn.disabled = false;
+                    submitLabel.textContent = "Finish & Submit Application";
+                }
+            });
+
+            window.addEventListener("beforeunload", stopCamera);
+        });
+    </script>
 </body>
 
 </html>

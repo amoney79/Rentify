@@ -57,11 +57,11 @@
     </div>
     <script src="rentify-api.js"></script>
     <script>
-        (function () {
+        (async function () {
             const params = new URLSearchParams(window.location.search);
 
-            //supports ?type=payment | ?type==schedule(or booking) | ?type=landlord |?type=verification
-            const type =(params.get('type') || 'schedule').toLowerCase();
+            //supports ?type=payment | ?type=schedule(or booking) | ?type=landlord | ?type=verification
+            const type = (params.get('type') || 'schedule').toLowerCase();
 
             //fallback to saved localStorage state if URL params aren't passed
             const savedBooking = JSON.parse(localStorage.getItem('rentifyBooking') || '{}');
@@ -88,63 +88,79 @@
             }
 
             //PAYMENT SUCCESS & RECEIPT
-            if(type === 'payment') {
+            if (type === 'payment') {
                 document.title = 'Rentify - Payment Receipt';
-                heroCircle.className = 'relative size- full bg-emerald-600 text-whhite rounded-full flex items-center justify-center shaddow-2xl shadow-emerald-600/40';
-                heroPing.className = 'absolute insect-0 bg-emerald-500/20 rounded-full animatte-ping';
+                heroCircle.className = 'relative size-full bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-2xl shadow-emerald-600/40';
+                heroPing.className = 'absolute inset-0 bg-emerald-500/20 rounded-full animate-ping';
                 heroIcon.textContent = 'receipt_long';
 
                 statusTitle.innerHTML = 'Payment<br/>Successful!';
                 statusMessage.textContent = 'Your payment has been processed securely. Keep this official receipt for your records.';
 
-                const amount = params.get('amount') || 'KES 1,250';
-                const txId = params.get('txId') || 'TXN-' + Math.floor(100000 + Math.random()*900000);
-                const property = params.get('property') || savedBooking.property || 'Silver Towers Unit 4B';
-                const method = params.get('method') || 'Visa ....7878';
-                const datePaid = params.get('date') || new Date().toLocaleDateString('en-US', {month: 'short',day: 'numeric',year: 'numeric'});
+                let amount = params.get('amount') || 'KES 0';
+                let txId = params.get('txId') || params.get('reference') || 'Pending';
+                let property = params.get('property') || savedBooking.property || 'Silver Towers Unit 4B';
+                let method = params.get('method') || 'M-Pesa';
+                let datePaid = params.get('date') || new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+                const reference = params.get('reference');
+                if (reference && window.RentifyAPI) {
+                    try {
+                        const paymentData = await window.RentifyAPI.payments.getStatus(reference);
+                        if (paymentData && paymentData.status && paymentData.status !== 'NOT_FOUND') {
+                            if (paymentData.amount) amount = `KES ${Number(paymentData.amount).toLocaleString('en-KE')}`;
+                            if (paymentData.receiptNumber) txId = paymentData.receiptNumber;
+                            if (paymentData.propertyName) property = paymentData.propertyName;
+                            if (paymentData.paymentMethod) method = paymentData.paymentMethod;
+                            if (paymentData.createdAt) datePaid = new Date(paymentData.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                        }
+                    } catch (err) {
+                        console.warn('Could not load backend payment receipt:', err.message);
+                    }
+                }
 
                 renderRows([
-                    {label: 'Amount Paid', value:amount,highlight: true },
-                    {label: 'Receipt No.', value:txId },
-                    {label: 'Property', value:property },
-                    {label: 'Payment Method', value: method },
-                    {label: 'Date', value: datePaid }
+                    { label: 'Amount Paid', value: amount, highlight: true },
+                    { label: 'Receipt No.', value: txId },
+                    { label: 'Property', value: property },
+                    { label: 'Payment Method', value: method },
+                    { label: 'Date', value: datePaid }
                 ]);
 
                 primaryAction.href = 'index.html';
                 primaryAction.innerHTML = '<span>Back to Marketplace</span><span class="material-symbols-outlined">home</span>';
                 secondaryAction.href = '#';
                 secondaryAction.textContent = 'Download PDF Receipt';
-                secondaryAction.onclick = (e) => {e.preventDefault(); window.print(); };
+                secondaryAction.onclick = (e) => { e.preventDefault(); window.print(); };
 
-                //LANDLORD APPLICATION(AWAITING APPROVAL)
+                //LANDLORD APPLICATION (AWAITING APPROVAL)
             } else if (type === 'landlord' || type === 'application') {
-                document.title = 'Rentify - Appication Submitted';
-                heroCircle.className = 'relative size-full bg-amber-500 text-white rounded-full flex items-center justtify-center shadow-amber-500/40';
-                heroPing.className = 'absolute insect-0 bg-amber-400/20 rounded-full animate-ping';
-                heroIcon.textContent = 'hourglass-top';
+                document.title = 'Rentify - Application Submitted';
+                heroCircle.className = 'relative size-full bg-amber-500 text-white rounded-full flex items-center justify-center shadow-amber-500/40';
+                heroPing.className = 'absolute inset-0 bg-amber-400/20 rounded-full animate-ping';
+                heroIcon.textContent = 'hourglass_top';
 
                 statusTitle.innerHTML = 'Application<br/>Submitted!';
-                statusMessage.textContent = 'Your LandLord onboarding & property listing are currently under Review by our Verification team.';
+                statusMessage.textContent = 'Your Landlord onboarding & property listing are currently under Review by our Verification team.';
 
                 const applicant = params.get('name') || 'Landlord Partner';
                 const property = params.get('property') || 'New Property Listing';
-                const appId = params.get('appId') || 'App-' + Math.floor(10000 + Math.random()* 900000);
+                const appId = params.get('appId') || 'Submitted';
 
                 renderRows([
-                    {label: 'Application ID', value: appId },
-                    {label: 'Applicant', value: applicant },
-                    {label: 'Property / Portfolio', value: property },
+                    { label: 'Application ID', value: appId },
+                    { label: 'Applicant', value: applicant },
+                    { label: 'Property / Portfolio', value: property },
                     {
                         label: 'Current Status',
                         value: `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs not-italic font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
                             <span class="size-2 rounded-full bg-amber-500 animate-pulse"></span>Awaiting Approval
-                            </span>`       
+                            </span>`
                     },
-                    {label: 'Est. Review Time', value: '24 - 48 Hours'}
+                    { label: 'Est. Review Time', value: '24 - 48 Hours' }
                 ]);
 
-                primaryAction.href = 'index.html';
+                primaryAction.href = 'landlord.html';
                 primaryAction.innerHTML = '<span>Return to Dashboard</span><span class="material-symbols-outlined">dashboard</span>';
                 secondaryAction.href = 'chat.html';
                 secondaryAction.textContent = 'Contact Onboarding Support';
@@ -154,40 +170,63 @@
                 document.title = 'Rentify - Identity Verified';
                 heroIcon.textContent = 'verified_user';
                 statusTitle.innerHTML = 'Identity<br/>Verified!';
-                statusMessage.textContent = 'Your documents have been processed. Your verification badge is now active';
+                statusMessage.textContent = 'Your documents have been processed. Your verification badge is now active.';
                 detailsCard.style.display = 'none';
 
-                primaryAction.href = 'index.html';
-                primaryAction.innerHTML = `<span>Continue to Marketplace</span><span class="material-symbols-outlined">arrow_forward</span>`;
-                secondaryAction.style.display = 'none';
+                primaryAction.href = 'profile.html';
+                primaryAction.innerHTML = `<span>Continue to Profile</span><span class="material-symbols-outlined">arrow_forward</span>`;
+                secondaryAction.href = 'landlord.html';
+                secondaryAction.textContent = 'Open Landlord Portal';
 
                 //HOUSE VIEWING / SCHEDULE (DEFAULT)
             } else {
                 document.title = "Rentify - Viewing Scheduled";
                 heroIcon.textContent = 'event_available';
                 statusTitle.innerHTML = 'Viewing<br/>Scheduled!';
-                statusMessage.textContent = "Your house viewing is locked in. You'll receive a confirmation SMS and calendar invite shortly.";
+                statusMessage.textContent = "Your house viewing is locked in. You'll receive a confirmation notification shortly.";
 
-                const property = params.get('property') || savedBooking.property || "Silver Tower Unit 4B";
-                const date = params.get("date") || (savedBooking.selectedDate || "Tue, Oct 24th");
-                const time = params.get("time") || savedBooking.selectedSlot || "10:30 AM";
-                const scheduleText = [date, time].filter(Boolean).join(" . ");
+                let property = params.get('property') || savedBooking.property || "Silver Towers Unit 4B";
+                let date = params.get("date") || savedBooking.selectedDate || "";
+                let time = params.get("time") || savedBooking.selectedSlot || "";
+                let agentName = "Property Landlord";
+                let agentAvatar = "https://ui-avatars.com/api/?name=Rentify+Agent&background=135bec&color=fff";
+                let partnerId = null;
 
+                const viewingId = params.get('viewingId') || savedBooking.viewingId;
+                if (viewingId && window.RentifyAPI?.auth.getToken()) {
+                    try {
+                        const viewing = await window.RentifyAPI.viewings.getById(viewingId);
+                        if (viewing) {
+                            property = viewing.propertyTitle || property;
+                            date = viewing.viewingDate || date;
+                            time = viewing.viewingTime || time;
+                            agentName = viewing.landlordName || agentName;
+                            partnerId = viewing.landlordId || null;
+                            if (viewing.landlordAvatar) {
+                                agentAvatar = window.RentifyAPI.resolveUrl(viewing.landlordAvatar);
+                            }
+                        }
+                    } catch (err) {
+                        console.warn('Could not load viewing booking details:', err.message);
+                    }
+                }
+
+                const scheduleText = [date, time].filter(Boolean).join(" • ");
                 renderRows([
-                    {label: "Property", value: property },
-                    {label: "schedule", value: scheduleText, highlight: true },
+                    { label: "Property", value: property },
+                    { label: "Schedule", value: scheduleText || "Confirmed", highlight: true },
                     {
                         label: "Assigned Agent",
                         value: `<div class="flex items-center justify-end gap-3">
-                            <span>Joseph Amoney</span>
-                            <img src="https://googleusercontent.com" class="size-8 rounded-full border-primary object-cover">
+                            <span>${agentName}</span>
+                            <img src="${agentAvatar}" class="size-8 rounded-full border-primary object-cover">
                             </div>`,
                     },
                 ]);
-                
+
                 primaryAction.href = "index.html";
                 primaryAction.innerHTML = `<span>Back to Marketplace</span><span class="material-symbols-outlined">home</span>`;
-                secondaryAction.href = "chat.html";
+                secondaryAction.href = partnerId ? `chat.html?partnerId=${encodeURIComponent(partnerId)}` : "chat.html";
                 secondaryAction.textContent = "Message Agent";
             }
         })();
