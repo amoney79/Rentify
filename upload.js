@@ -90,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function clearError() {
         errorEl.textContent = "";
-        error.classList.add("hidden");
+        errorEl.classList.add("hidden");
         
     }
 
