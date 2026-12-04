@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "id-front-dropzone"
     );
 
-    const backInput = setupIImagePicker(
+    const backInput = setupImagePicker(
         "id-back-input",
         "id-back-preview",
         "id-back-placeholder",
