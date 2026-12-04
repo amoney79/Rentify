@@ -30,6 +30,12 @@
 
 ---
 
+## Backend API Contract
+
+The proposed REST, payment, KYC, admin, landlord, and real-time chat endpoints—along with request/response examples and current frontend integration gaps—are documented in [backend-api.md](./backend-api.md).
+
+---
+
 ## 📌 Executive Summary
 
 In fast-growing Kenyan residential and coastal rental markets—from Nairobi to Mombasa and Malindi—house hunting is often slowed down by unverified listings, unscheduled drop-ins, and high viewing no-show rates.
