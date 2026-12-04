@@ -116,5 +116,62 @@
                     <span>Report Abuse</span>
             </button>
             </div>
+
+            <!-- TAB 1: HELP CENTER -->
+            <section id="tab-panel-help-center" class="support-tab-panel space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold">Help Center</h3>
+                        <p class="text-sm text-gray-500">Guides for landlords, agents, and prospective tenants.</p>
+                    </div>
+                    <div class="relative w-full sm:w-72">
+                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-lg">search</span>
+                        <input id="help-search-input" type="text" placeholder="Search help topics..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-sm focus:border-primary focus:ring-primary">
+                    </div>
+                </div>
+
+                <div id="help-faq-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="faq-card bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 space-y-2">
+                        <div class="size-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-2">
+                            <span class="material-symbols-outlined">add_home_work</span>
+                        </div>
+                        <h4 class="font-bold text-lg">How do I upload an available unit?</h4>
+                        <p class="text-sm text-gray-500 leading-relaxed">
+                            Open the Landlord Portal, click <strong>Upload Available Unit</strong>, enter property details, rent, and photos, and publish directly to the marketplace.
+                        </p>
+                    </div>
+
+                    <div class="faq-card bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 space-y-2">
+                        <div class="size-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-2">
+                            <span class="material-symbols-outlined">calendar_month</span>
+                        </div>
+                        <h4 class="font-bold text-lg">How do viewing schedules work?</h4>
+                        <p class="text-sm text-gray-500 leading-relaxed">
+                            Prospective tenants request tour slots on units. Landlords and agents can <strong>Accept</strong> or <strong>Decline</strong> requests in real time and coordinate details in <strong>Messages</strong>.
+                        </p>
+                    </div>
+
+                    <div class="faq-card bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 space-y-2">
+                        <div class="size-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-2">
+                            <span class="material-symbols-outlined">verified</span>
+                        </div>
+                        <h4 class="font-bold text-lg">How do I get a Verified Badge?</h4>
+                        <p class="text-sm text-gray-500 leading-relaxed">
+                            Complete your ID upload and biometric face check during onboarding. Once reviewed and approved by an admin, your verified badge appears on your profile and listings.
+                        </p>
+                    </div>
+
+                    <div class="faq-card bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 space-y-2">
+                        <div class="size-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-2">
+                            <span class="material-symbols-outlined">bolt</span>
+                        </div>
+                        <h4 class="font-bold text-lg">How does Homepage Priority placement work?</h4>
+                        <p class="text-sm text-gray-500 leading-relaxed">
+                            When uploading a unit, toggle <strong>Homepage Priority Placement</strong> and choose the number of days at <strong>KES 200 per unit per day</strong> to feature your unit prominently on the homepage.
+                        </p>
+                    </div>
+                </div>
+            </section>
 </body>
 </html>
