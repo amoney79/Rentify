@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const dt = new DataTransfer();
                 dt.items.add(file);
                 input.files = dt.files;
-                handleFiile(file);
+                handleFile(file);
             }
         });
         return input;
