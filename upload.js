@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("kyc-form");
     const docNumberInput = document.getElementById("id-number");
     const submitBtn = document.getElementById("submit-btn");
-    const SubmitLabel = document.getElementById("submit-label");
+    const submitLabel = document.getElementById("submit-label");
     const errorEl =  document.getElementById("form-error");
 
     const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const documentNumber = docNumberInput.value.trim();
         const frontFile = frontInput.files?.[0];
-        const backFile = bbackInput.files?.[0];
+        const backFile = backInput.files?.[0];
 
         if(!documentNumber) {
             showError("Please enter your National ID number.");
