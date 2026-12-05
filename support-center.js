@@ -9,5 +9,17 @@ const SupportCenterUI = (() => {
         REPORT_ENDPOINT: "https://localhost:8080/api/support/reports",
         TOKEN_KEY: "rentify_jwt_token",
         USER_KEY: "rentify_user"
+    };
+
+    function switchTab (tabKey) {
+        const validTabs = ["help-center", "safety-tips", "payment-guard", "report-abuse"];
+        const targetTab = validTabs.includes(tabKey) ? tabKey : "help-center";
+        
+        document.quarySelectorAll(".support-tab-btn").forEach((btn) => {
+            const isSelected = btn.dataset.tab === targetTab;
+            btn.classList.toggle("active", isSelected);
+            btn.classList.toggle("bb-primary", isSelected);
+            
+        })
     }
 })
