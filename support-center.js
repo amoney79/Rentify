@@ -44,8 +44,11 @@ const SupportCenterUI = (() => {
 
         }
 
-        async function handleReportSubmit(events) {
+        async function handleReportSubmit(event) {
             event.preventDefault();
+
+            const category = document.getElementById("abuse-category").value;
+            
             
         }
     }
