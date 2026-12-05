@@ -31,6 +31,15 @@ const SupportCenterUI = (() => {
 
         document.querySelectorAll(".support-tab-panel").forEach((panel) => {
             panel.classList.toggle("hidden", panel.id !== `tabn-panel-${targetTab}`);
-        })
+
+        });
+
+        function filterHelpCards(query) {
+            const normalized = (query || "").toLowerCase().trim();
+            document.querySelectorAll(".faq-card").forEach((card) => {
+                const text = card.textContent.toLowerCase();
+                card.classList.toggle("hidden", Boolean(normalized) && !text.includes(normalized));
+            })
+        }
     }
 })
