@@ -52,6 +52,13 @@ const SupportCenterUI = (() => {
             const details = document.getElementById("abuse-details").value.trim();
             const token = localStorage.getItem(CONFIG.TOKEN_KEY);
             const user = JSON.parse(localStorage.getItem(CONFIG.USER_KEY) || "null");
+
+            const payload = {
+                category,
+                target,
+                details,
+                reportedBy: user ? user.email || user.id : "guest"
+            };
             
         }
     }
