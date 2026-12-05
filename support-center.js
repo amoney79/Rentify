@@ -70,6 +70,9 @@ const SupportCenterUI = (() => {
 
                     body: JSON.stringify(payload)
                 });
+
+            } catch (_) {
+                //Keep local confirmation when backend endpoint is not yet running
             }
             
         }
