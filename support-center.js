@@ -59,6 +59,18 @@ const SupportCenterUI = (() => {
                 details,
                 reportedBy: user ? user.email || user.id : "guest"
             };
+
+            try {
+                await fetch(CONFIG.REPORT_ENDPOINT, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "applicatiion/json",
+                        ...(token ? { Authorization: `Bearer ${token}`} : {})
+                    },
+
+                    body: JSON.stringify(payload)
+                });
+            }
             
         }
     }
