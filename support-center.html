@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,86 +12,93 @@
     <link rel="stylesheet" href="style.css">
     <script>
         tailwind.config = {
+            darkMode: "class",
             theme: {
                 extend: {
-                    fontFamily: {
-                        inter: ['Inter', 'sans-serif'],
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622"
                     },
+                    fontFamily: { "display": ["Inter", "sans-serif"] }
                 },
             },
         }
-        </script>
-        <script src="support-center.js" defer></script>
+    </script>
+    <script src="app.js" defer></script>
+    <script src="support-center.js" defer></script>
 </head>
 
-<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 min-h-screen ppb-24 md:pb-8">
-    <div id="app-container" class="bg-white dark:bg-[#101622] min-h-screen flex flex-col" >
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 min-h-screen pb-24 md:pb-8">
+    <div id="app-container" class="bg-white dark:bg-[#101622] min-h-screen relative flex flex-col">
 
-        <!--Desktop Header-->
+        <!-- Desktop Header -->
         <header
-            class="hidden md:flex sticky top-0 z-40  bg-white/90 dark:bg-[#101622]/90 backdrop-blur-xl border-gray-100 dark:border-gray-800  py-4 items-center justifyy-between" >
+            class="hidden md:flex sticky top-0 z-40 bg-white/90 dark:bg-[#101622]/90 backdrop-blur-xl border-b border-gray-100 dark:border-gray-800 px-8 py-4 items-center justify-between">
             <a href="index.html" class="flex items-center gap-2 group">
-                <div class="bg-primary p-2 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <span class="material-symbols-outlined text-white textt-2xl">home_work</span>
+                <div
+                    class="bg-primary p-2 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-white text-2xl">home_work</span>
                 </div>
                 <h1 class="text-2xl font-bold tracking-tight">Rentify</h1>
-                <span class="ml-1.5 text-xs font-extrabold uppercase tracking-wider bg-primary/10 text-primary px-2.5 py-11 rounded-full">Support Center</span>
+                <span class="ml-1.5 text-xs font-extrabold uppercase tracking-wider bg-primary/10 text-primary px-2.5 py-1 rounded-full">Support Center</span>
             </a>
 
             <nav class="flex items-center gap-8 text-gray-500 font-medium">
                 <a href="index.html" class="hover:text-primary transition-colors">Marketplace</a>
-                <a href="support-center.html" class="hover:text-primary transition-colors">Support Center</a>
+                <a href="dashboard.html" class="hover:text-primary transition-colors">Landlord Portal</a>
                 <a href="chat.html" class="hover:text-primary transition-colors">Messages</a>
-                <a href="support-center.html" class="hover:text-primary transition-colors">Support</a>
+                <a href="support.html" class="text-primary font-bold">Support</a>
             </nav>
 
             <div class="flex items-center gap-3">
-                <a href="profile.html" class="flex items-center gap-2 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors rounded-full p-1.5 pr-4">
+                <a href="profile.html"
+                    class="flex items-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors p-1.5 pr-4 rounded-full">
                     <div class="size-8 rounded-full overflow-hidden">
-                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0WBI3Zsk8CoNujzvZLFNYa55VlCKsC-PgS8OykghBr2dIoDRpmDhsZZGFeCSAAljCS1SY3iYHPblE9nFHhSkLLjVlqzuw-VVNfJbQ62bjUurZFCCuDJGw4d-_awUQgCtLtOZ0eWc2x6LPe9epEt6dfhVCcOgJHrQmPUDVJ5MvXLDL1L8BNQJS3qIFgu9QOfUUZeZltgI1GzA_C5nmxpSoX8KKlrjWlw-9NT4KmbLXbYknDgsJSHziHJ6AwFGYPRj_VY6rwzJ0sM" 
-                        alt="Profile Picture" class="w-full h-full object-cover">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0WBI3Zsk8CoNujzvZLFNYa55VlCKsC-PgS8OykghBr2dIoDRpmDhsZZGFeCSAAljCS1SY3iYHPblE9nFHhSkLLjVlqzuw-VVNfJbQ62bjUurZFCCuDJGw4d-_awUQgCtLtOZ0eWc2x6LPe9epEt6dfhVCcOgJHrQmPUDVJ5MvXLDL1L8BNQJS3qIFgu9QOfUUZeZltgI1GzA_C5nmxpSoX8KKlrjWlw-9NT4KmbLXbYknDgsJSHziHJ6AwFGYPRj_VY6rwzJ0sM"
+                            class="w-full h-full object-cover" alt="Profile">
                     </div>
                     <span class="text-sm font-bold text-gray-700 dark:text-gray-200">Profile</span>
                 </a>
             </div>
         </header>
 
-        <!--Mobile Header-->
+        <!-- Mobile Header -->
         <header class="md:hidden p-5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between sticky top-0 z-40 bg-white/95 dark:bg-[#101622]/95 backdrop-blur-xl">
-                <div class="flex items-center gap-2.5">
-                    <a href="index.html" class="flex items-center gap-2 group">
+            <div class="flex items-center gap-2.5">
+                <a href="index.html" class="size-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
                     <span class="material-symbols-outlined">arrow_back</span>
-                    </a>
+                </a>
+                <div>
+                    <h1 class="text-xl font-black">Support Center</h1>
+                    <p class="text-[11px] font-bold text-primary uppercase tracking-wider">Help &amp; Trust</p>
                 </div>
-                <h1 class="text-xl font-black">Support Center</h1>
-                <p class="text-[11px] font-bold text-primary uppercase tracking-wider">Help &amp; Trust</p>
             </div>
-        </div>
             <a href="profile.html" class="size-10 rounded-full overflow-hidden border-2 border-primary">
                 <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0WBI3Zsk8CoNujzvZLFNYa55VlCKsC-PgS8OykghBr2dIoDRpmDhsZZGFeCSAAljCS1SY3iYHPblE9nFHhSkLLjVlqzuw-VVNfJbQ62bjUurZFCCuDJGw4d-_awUQgCtLtOZ0eWc2x6LPe9epEt6dfhVCcOgJHrQmPUDVJ5MvXLDL1L8BNQJS3qIFgu9QOfUUZeZltgI1GzA_C5nmxpSoX8KKlrjWlw-9NT4KmbLXbYknDgsJSHziHJ6AwFGYPRj_VY6rwzJ0sM"
                     class="w-full h-full object-cover" alt="Profile">
             </a>
         </header>
 
-        <main class="flex-1 max-w-6wl mx-auto w-full p-4 md:p-8 space-y-8">
-            <!--Hero Banner-->
-            <section class ="bg-primary text-white p-7 md:p-10 rounded-[32px] relative overflow-hidden" >
+        <main class="flex-1 max-w-6xl mx-auto w-full p-4 md:p-8 space-y-8">
+            <!-- Hero Banner -->
+            <section class="bg-primary text-white p-7 md:p-10 rounded-[32px] relative overflow-hidden">
                 <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
                     <span class="material-symbols-outlined !text-[160px]">support_agent</span>
                 </div>
                 <div class="relative z-10 max-w-2xl space-y-3">
-                    <span class="inline-flex iitems-cnter gap-1.5 bg-white/20 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                    <span class="inline-flex items-center gap-1.5 bg-white/20 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
                         <span class="material-symbols-outlined text-sm">shield</span>
-                        Rentify Trust &amp; Assistant
+                        Rentify Trust &amp; Assistance
                     </span>
-
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight">How Can We Help You Today?</h2>
-                    <p class="text-white/85 text-sm  md:text-base font-medium">Find answers on listings and viewings, stay safe during property tours, review payment protection rules, or report suspicious activity.
-
+                    <h2 class="text-3xl md:text-4xl font-black tracking-tight">How Can We Help You Today?</h2>
+                    <p class="text-white/85 text-sm md:text-base font-medium">
+                        Find answers on listings and viewings, stay safe during property tours, review payment protection rules, or report suspicious activity.
                     </p>
                 </div>
             </section>
-            <!--4 Required Support Tabs-->
+
+            <!-- 4 Required Support Tabs -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 bg-gray-50 dark:bg-gray-800/40 p-2 rounded-3xl border border-gray-100 dark:border-gray-800">
                 <button type="button" data-tab="help-center"
                     class="support-tab-btn active flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl text-sm font-extrabold bg-primary text-white shadow-md shadow-primary/20 transition-all">
@@ -99,22 +107,22 @@
                 </button>
 
                 <button type="button" data-tab="safety-tips"
-                    class="support-tab-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl text-sm font-extrabold bg-gray-100 dark:bg-gray-700/40 text-gray-700 dark:text-gray-200 shadow-md shadow-gray-300/20 dark:shadow-gray-900/20 transition-all">
+                    class="support-tab-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl text-sm font-bold text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-800 transition-all">
                     <span class="material-symbols-outlined text-lg">health_and_safety</span>
                     <span>Safety Tips</span>
                 </button>
 
                 <button type="button" data-tab="payment-guard"
-                    class="support-tab-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl text-sm font-extrabold bg-gray-100 dark:bg-gray-700/40 text-gray-700 dark:text-gray-200 shadow-md shadow-gray-300/20 dark:shadow-gray-900/20 transition-all">
-                    <span class="material-symbols-outlined text-lg">payments</span>
+                    class="support-tab-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl text-sm font-bold text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-800 transition-all">
+                    <span class="material-symbols-outlined text-lg">verified_user</span>
                     <span>Payment Guard</span>
                 </button>
 
-                <button type="button" data-tab="report-issue"
-                    class="support-tab-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl text-sm font-extrabold bg-gray-100 dark:bg-gray-700/40 text-gray-700 dark:text-gray-200 shadow-md shadow-gray-300/20 dark:shadow-gray-900/20 transition-all">
+                <button type="button" data-tab="report-abuse"
+                    class="support-tab-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl text-sm font-bold text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-800 transition-all">
                     <span class="material-symbols-outlined text-lg">flag</span>
                     <span>Report Abuse</span>
-            </button>
+                </button>
             </div>
 
             <!-- TAB 1: HELP CENTER -->
@@ -174,12 +182,11 @@
                 </div>
             </section>
 
-
-            <!--TAB  2: SAFETY TIPS-->
+            <!-- TAB 2: SAFETY TIPS -->
             <section id="tab-panel-safety-tips" class="support-tab-panel hidden space-y-6">
                 <div>
                     <h3 class="text-2xl font-bold">Safety Tips</h3>
-                    <p class="text-sm text-gray-500">Essential precaution for property inspections,communication and account security</p>
+                    <p class="text-sm text-gray-500">Essential precautions for property inspections, communication, and account security.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -191,7 +198,7 @@
                         <p class="text-sm text-gray-500 leading-relaxed">
                             Schedule viewings during daylight hours, confirm the exact building pin in chat beforehand, and bring a friend or family member when inspecting vacant units.
                         </p>
-                    </div> 
+                    </div>
 
                     <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 space-y-3">
                         <div class="size-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
@@ -215,11 +222,11 @@
                 </div>
             </section>
 
-            <!--TAB 3: PAYMENT GUARDs-->
+            <!-- TAB 3: PAYMENT GUARD -->
             <section id="tab-panel-payment-guard" class="support-tab-panel hidden space-y-6">
                 <div>
                     <h3 class="text-2xl font-bold">Payment Guard</h3>
-                    <p class="text-sm text-gray-500">How Rentify helps protects tenant,landlords and agent from payment fraud.</p>
+                    <p class="text-sm text-gray-500">How Rentify helps protect tenants, landlords, and agents from payment fraud.</p>
                 </div>
 
                 <div class="bg-white dark:bg-gray-800 p-6 md:p-8 rounded-3xl border border-gray-100 dark:border-gray-800 space-y-6">
@@ -259,33 +266,35 @@
                     </div>
                 </div>
             </section>
-            
-            <!--TAB 4: REPORT ABUSE-->
+
+            <!-- TAB 4: REPORT ABUSE -->
             <section id="tab-panel-report-abuse" class="support-tab-panel hidden space-y-6">
                 <div>
                     <h3 class="text-2xl font-bold">Report Abuse</h3>
-                    <p class="text-sm text-gray-500">Report suspicious activity, scams, or policy violations.</p>
+                    <p class="text-sm text-gray-500">Flag fake listings, impersonation, payment scams, or harmful messages for admin review.</p>
                 </div>
 
-                <div class="bg-white dark:bg-gray-800 p-6 md:p-8 rounded-3xl border border-gray-100 dark:border-gray-800 space-y-6">
+                <div class="bg-white dark:bg-gray-800 p-6 md:p-8 rounded-3xl border border-gray-100 dark:border-gray-800 max-w-3xl">
+                    <div id="abuse-report-success" class="hidden mb-5 p-4 rounded-2xl bg-green-500/10 text-green-600 text-sm font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined">check_circle</span>
+                        <span id="abuse-report-success-text">Your report has been submitted to the Rentify Trust &amp; Safety team.</span>
+                    </div>
+
                     <form id="report-abuse-form" class="space-y-4">
-                        <div>
-                            <label for="abuse-type" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Type of Abuse</label>
-                            <select id="abuse-type" name="abuse-type" required
-                                class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 rounded-md focus:outline-none focus:ring-primary focus:border-primary sm:text-sm">
-                                <option value="">Select a type</option>
-                                <option value="scam">Scam</option>
-                                <option value="harassment">Harassment</option>
-                                <option value="policy_violation">Policy Violation</option>
-                                <option value="FAKE_LISTING">Fake or Unavailable Property Listing</option>
-                                <option value="PAYMENT_SCAM">Suspicious Payment / Deposit Request</option>
-                                <option value="IMPERSONATION">Agent / Landlord Impersonation</option>
-                                <option value="HARASSMENT">Harassment or Abusive Chat Messages</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Listing ID, Unit or User</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Abuse Category</label>
+                                <select id="abuse-category" required
+                                    class="w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-900 text-sm py-3 px-4 focus:border-primary focus:ring-primary">
+                                    <option value="FAKE_LISTING">Fake or Unavailable Property Listing</option>
+                                    <option value="PAYMENT_SCAM">Suspicious Payment / Deposit Request</option>
+                                    <option value="IMPERSONATION">Agent / Landlord Impersonation</option>
+                                    <option value="HARASSMENT">Harassment or Abusive Chat Messages</option>
+                                    <option value="OTHER">Other Policy Violation</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Listing ID, Unit or User</label>
                                 <input type="text" id="abuse-target" required placeholder="e.g., Silver Towers Unit 4B or @username"
                                     class="w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-900 text-sm py-3 px-4 focus:border-primary focus:ring-primary">
                             </div>
