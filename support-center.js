@@ -74,7 +74,23 @@ const SupportCenterUI = (() => {
             } catch (_) {
                 //Keep local confirmation when backend endpoint is not yet running
             }
+
+            const existing = JSON.parse(localStorage.getItem("rentify_abuse_reports") || "[]");
+            existing.unshift({...payload, createdAt: new Date().toISOString() });
+            localStorage.setItem("rentify_abuse_reports", JSON.stringify(existing));
+
+            document.getElementById("report-abuse-form").reset();
+            const banner = document.getElementById("abuse-report-success");
+            document.getElementById("abuse-report-success-text").textContent =
+                `Report received for "${target}" (${category.replace("_", " ")}). Our team will review it promptly.`;
+            banner.classList.remove("hidden");
             
+        }
+
+        function init() {
+            document.querySelectorAll(".support-tab-btn").forEach(btn) => {
+                btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+            }
         }
     }
 })
