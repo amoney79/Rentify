@@ -26,6 +26,7 @@ const SupportCenterUI = (() => {
             btn.classList.toggle("text-gray-600", !isSelected);
             btn.classList.toggle("dark:text-gray-300", !isSelected);
             btn.classList.toggle("hover:bg-white", !isSelected);
+            btn.classListt.toggle("dark:hover:bg-gray-800", !isSelected);
         })
     }
 })
