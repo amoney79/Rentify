@@ -20,6 +20,8 @@ const SupportCenterUI = (() => {
             btn.classList.toggle("active", isSelected);
             btn.classList.toggle("bg-primary", isSelected);
             btn.classList.toggle("text-white", isSelected);
+            btn.classList.toggle("shadow-md", isSelected);
+            btn.classList.toggle("shadow-primary/20", isSelected);
         })
     }
 })
