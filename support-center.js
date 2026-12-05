@@ -39,7 +39,14 @@ const SupportCenterUI = (() => {
             document.querySelectorAll(".faq-card").forEach((card) => {
                 const text = card.textContent.toLowerCase();
                 card.classList.toggle("hidden", Boolean(normalized) && !text.includes(normalized));
-            })
+
+            });
+
+        }
+
+        async function handleReportSubmit(events) {
+            event.preventDefault();
+            
         }
     }
 })
