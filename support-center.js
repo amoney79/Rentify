@@ -18,8 +18,8 @@ const SupportCenterUI = (() => {
         document.quarySelectorAll(".support-tab-btn").forEach((btn) => {
             const isSelected = btn.dataset.tab === targetTab;
             btn.classList.toggle("active", isSelected);
-            btn.classList.toggle("bb-primary", isSelected);
-            
+            btn.classList.toggle("bg-primary", isSelected);
+            btn.classList.toggle("text-white", isSelected);
         })
     }
 })
